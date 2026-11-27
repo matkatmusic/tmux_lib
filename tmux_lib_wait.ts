@@ -35,12 +35,25 @@ function sendDialogKeys(pane_target: string, screen: string, is_trust_prompt: bo
 }
 
 function validateSignedIn(pane_id: string, content: string): void {
-  const lowered: string = content.toLowerCase();
-  const hasLoginMethod: boolean = lowered.includes("login method");
-  const hasLoginPath: boolean = lowered.includes("/login");
-  const isSignedOut: boolean = hasLoginMethod || hasLoginPath;
-  if (isSignedOut) {
-    throw new Error(`Claude is signed out in pane ${pane_id}. Sign in once, then try again.`);
+  // const lowered: string = content.toLowerCase();
+  // const hasLoginMethod: boolean = lowered.includes("login method");
+  // const hasLoginPath: boolean = lowered.includes("/login");
+  // const isSignedOut: boolean = hasLoginMethod || hasLoginPath;
+  // if (isSignedOut) {
+  //   throw new Error(`Claude is signed out in pane ${pane_id}. Sign in once, then try again.`);
+  // }
+  for (const line of content.split("\n")) {
+    const isExpiryWarning: boolean = line.includes("Your login expires in");
+    if (isExpiryWarning) {
+      continue;
+    }
+    const lowered: string = line.toLowerCase();
+    const hasLoginMethod: boolean = lowered.includes("login method");
+    const hasLoginPath: boolean = lowered.includes("/login");
+    const isSignedOut: boolean = hasLoginMethod || hasLoginPath;
+    if (isSignedOut) {
+      throw new Error(`Claude is signed out in pane ${pane_id}. Sign in once, then try again.`);
+    }
   }
 }
 
