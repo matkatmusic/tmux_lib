@@ -2,7 +2,8 @@ import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmux_lib.ts";
 import { tmux_lib_internal, type RunResult } from "../tmux_lib_internal.ts";
 import { LIVE_TIMEOUT_MS, test } from "./test_tmux_lib_helpers_a.ts";
-import { getFirstPaneId, createSessionNameFixture, createSessionPanesFixture } from "./test_tmux_lib_helpers_b.ts";
+// import { getFirstPaneId, createSessionNameFixture, createSessionPanesFixture } from "./test_tmux_lib_helpers_b.ts";
+import { createSessionNameFixture, createSessionPanesFixture } from "./test_tmux_lib_helpers_b.ts";
 import { installTestHooks } from "./test_tmux_lib_helpers_c.ts";
 
 installTestHooks();
@@ -42,12 +43,13 @@ describe("live", (): void => {
     expect(panes.length).toBe(2);
   }, LIVE_TIMEOUT_MS);
 
-  test("test_capturePane_returnsContent", (): void => {
-    const tmux_session_panes: string = createSessionPanesFixture();
-    const pid: string = getFirstPaneId(tmux_session_panes);
-    const captured: string = tmux_lib.tmux_capturePane(pid);
-    expect(typeof captured).toBe("string");
-  }, LIVE_TIMEOUT_MS);
+  // weak test (2): only checks the result type; passes when capture fails and returns ""
+//   test("test_capturePane_returnsContent", (): void => {
+//     const tmux_session_panes: string = createSessionPanesFixture();
+//     const pid: string = getFirstPaneId(tmux_session_panes);
+//     const captured: string = tmux_lib.tmux_capturePane(pid);
+//     expect(typeof captured).toBe("string");
+//   }, LIVE_TIMEOUT_MS);
 
   test("test_listPanes_afterKillPane_hasOnePane", (): void => {
     const tmux_session_panes: string = createSessionPanesFixture();
