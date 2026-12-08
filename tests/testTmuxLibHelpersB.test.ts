@@ -10,6 +10,11 @@ function assertWindowPresentIsFalseForMissingSession(): void {
     expect(isTmuxWindowPresent("no-such-session-for-helper-test", "w")).toBe(false);
 }
 
-registerTmuxTest("isTmuxSessionPresent_is_false_for_a_session_that_does_not_exist", assertSessionPresentIsFalseForMissingSession);
+function main(): void {
+    registerTmuxTest("isTmuxSessionPresent_is_false_for_a_session_that_does_not_exist", assertSessionPresentIsFalseForMissingSession);
+    registerTmuxTest("isTmuxWindowPresent_is_false_for_a_session_that_does_not_exist", assertWindowPresentIsFalseForMissingSession);
+}
 
-registerTmuxTest("isTmuxWindowPresent_is_false_for_a_session_that_does_not_exist", assertWindowPresentIsFalseForMissingSession);
+if (import.meta.main) {
+    main();
+}

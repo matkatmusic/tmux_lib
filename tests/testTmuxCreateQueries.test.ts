@@ -11,4 +11,10 @@ function assert_queries_report_a_miss_for_a_missing_session(): void {
     expect(getTmuxOption(name, "status")).toBe("");
 }
 
-registerTmuxTest("queries_report_a_miss_for_a_missing_session", assert_queries_report_a_miss_for_a_missing_session);
+function main(): void {
+    registerTmuxTest("queries_report_a_miss_for_a_missing_session", assert_queries_report_a_miss_for_a_missing_session);
+}
+
+if (import.meta.main) {
+    main();
+}
