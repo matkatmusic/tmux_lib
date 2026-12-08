@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { getLiveTimeoutMs, test } from "./testTmuxLibHelpersA.ts";
+import { getLiveTimeoutMs, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { createSessionNameFixture, createSessionPanesFixture } from "./testTmuxLibHelpersB.ts";
 import { getCaptureStreams, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
@@ -39,10 +39,10 @@ function assert_killPane_failsOnNonexistentTarget(): void {
 
 function registerLiveTests(): void {
     installTestHooks();
-    test("test_killSession_fails_onNonexistentSession", assert_killSession_fails_onNonexistentSession, getLiveTimeoutMs());
-    test("test_killSession_succeeds_onExistingSession", assert_killSession_succeeds_onExistingSession, getLiveTimeoutMs());
-    test("test_killPane_removesLivePane", assert_killPane_removesLivePane, getLiveTimeoutMs());
-    test("test_killPane_failsOnNonexistentTarget", assert_killPane_failsOnNonexistentTarget, getLiveTimeoutMs());
+    registerTmuxTest("test_killSession_fails_onNonexistentSession", assert_killSession_fails_onNonexistentSession, getLiveTimeoutMs());
+    registerTmuxTest("test_killSession_succeeds_onExistingSession", assert_killSession_succeeds_onExistingSession, getLiveTimeoutMs());
+    registerTmuxTest("test_killPane_removesLivePane", assert_killPane_removesLivePane, getLiveTimeoutMs());
+    registerTmuxTest("test_killPane_failsOnNonexistentTarget", assert_killPane_failsOnNonexistentTarget, getLiveTimeoutMs());
 }
 
 describe("live", registerLiveTests);

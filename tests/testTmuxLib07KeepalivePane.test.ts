@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { test } from "./testTmuxLibHelpersA.ts";
+import { registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function getZero(): number {
@@ -56,9 +56,9 @@ function assert_tmux_ensureKeepalivePane_skips_set_title_when_split_returns_none
 
 function registerEnsureKeepalivePaneTests(): void {
     installTestHooks();
-    test("test_tmux_ensureKeepalivePane_returns_early_when_pane_with_title_exists", assert_tmux_ensureKeepalivePane_returns_early_when_pane_with_title_exists);
-    test("test_tmux_ensureKeepalivePane_creates_pane_sets_title_and_retiles_when_absent", assert_tmux_ensureKeepalivePane_creates_pane_sets_title_and_retiles_when_absent);
-    test("test_tmux_ensureKeepalivePane_skips_set_title_when_split_returns_none", assert_tmux_ensureKeepalivePane_skips_set_title_when_split_returns_none);
+    registerTmuxTest("test_tmux_ensureKeepalivePane_returns_early_when_pane_with_title_exists", assert_tmux_ensureKeepalivePane_returns_early_when_pane_with_title_exists);
+    registerTmuxTest("test_tmux_ensureKeepalivePane_creates_pane_sets_title_and_retiles_when_absent", assert_tmux_ensureKeepalivePane_creates_pane_sets_title_and_retiles_when_absent);
+    registerTmuxTest("test_tmux_ensureKeepalivePane_skips_set_title_when_split_returns_none", assert_tmux_ensureKeepalivePane_skips_set_title_when_split_returns_none);
 }
 
 describe("tmux_ensureKeepalivePane", registerEnsureKeepalivePaneTests);

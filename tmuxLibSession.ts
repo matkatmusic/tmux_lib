@@ -1,6 +1,6 @@
 import { tmux_lib } from "./tmuxLib.ts";
 import { type RunResult } from "./tmuxLibInternal.ts";
-import { tmux_ensureSession, tmux_newAttachedSession } from "./tmuxLibSessionCreate.ts";
+import { tmux_createMissingSession, tmux_createAttachedSession } from "./tmuxLibSessionCreate.ts";
 
 function logFailedCommand(caller: string, cmd: string[], result: RunResult): void {
     const combined: string = (result.stdout || "") + (result.stderr || "");
@@ -42,7 +42,7 @@ function isUnexpectedExitCode(returncode: number): boolean {
 }
 
 // Checks if a tmux session exists. Returns 0 or 1 silently; other codes log to stderr.
-function tmux_hasSession(session_name: string): number {
+function existsTmuxSession(session_name: string): number {
     const sessionId: string | undefined = tmux_lib.tmux_findSessionIdByName(session_name);
     if (sessionId === undefined) {
         return 1;
@@ -58,7 +58,7 @@ function tmux_hasSession(session_name: string): number {
 }
 
 // Creates a detached tmux session named <session_name>; extra args pass through after `-d -s <name>`.
-function tmux_newSession(session_name: string, ...extra_args: string[]): number {
+function createTmuxSession(session_name: string, ...extra_args: string[]): number {
     const cmd: string[] = ["tmux", "new-session", "-d", "-s", session_name, ...extra_args];
     const result: RunResult = tmux_lib.run(cmd, { capture_output: true, text: true, check: false });
     if (result.returncode !== 0) {
@@ -69,7 +69,7 @@ function tmux_newSession(session_name: string, ...extra_args: string[]): number 
 }
 
 // Kills the tmux session named `session_name` via `tmux kill-session -t <name>`.
-function tmux_killSession(session_name: string): number {
+function closeTmuxSession(session_name: string): number {
     const sessionId: string | undefined = tmux_lib.tmux_findSessionIdByName(session_name);
     // Missing session: "=name" is an exact match, so tmux reports its own error and never kills a longer-named session.
     const target: string = sessionId === undefined ? `=${session_name}` : sessionId;
@@ -108,22 +108,22 @@ function tmux_listClients(session_name: string): string[] {
 
 interface TmuxLibSession {
     tmux_findSessionIdByName: typeof tmux_findSessionIdByName;
-    tmux_hasSession: typeof tmux_hasSession;
-    tmux_newSession: typeof tmux_newSession;
-    tmux_killSession: typeof tmux_killSession;
+    tmux_hasSession: typeof existsTmuxSession;
+    tmux_newSession: typeof createTmuxSession;
+    tmux_killSession: typeof closeTmuxSession;
     tmux_listClients: typeof tmux_listClients;
-    tmux_newAttachedSession: typeof tmux_newAttachedSession;
-    tmux_ensureSession: typeof tmux_ensureSession;
+    tmux_createAttachedSession: typeof tmux_createAttachedSession;
+    tmux_createMissingSession: typeof tmux_createMissingSession;
 }
 
 export function getTmuxLibSession(): TmuxLibSession {
     return {
         tmux_findSessionIdByName,
-        tmux_hasSession,
-        tmux_newSession,
-        tmux_killSession,
+        tmux_hasSession: existsTmuxSession,
+        tmux_newSession: createTmuxSession,
+        tmux_killSession: closeTmuxSession,
         tmux_listClients,
-        tmux_newAttachedSession,
-        tmux_ensureSession,
+        tmux_createAttachedSession,
+        tmux_createMissingSession,
     };
 }

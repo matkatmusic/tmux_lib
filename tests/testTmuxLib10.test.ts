@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { getReadyGlyph, buildIter, test } from "./testTmuxLibHelpersA.ts";
+import { getReadyGlyph, buildIter, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function executeNothingWithSeconds(_s: number): void {}
@@ -13,7 +13,7 @@ function getLoadingScreen(_pid: string, _lines?: number): string {
     return "still loading";
 }
 
-function throwTransientCaptureError(_pid: string, _lines?: number): string {
+function triggerTransientCaptureError(_pid: string, _lines?: number): string {
     throw new Error("transient");
 }
 
@@ -64,7 +64,7 @@ function assert_tmux_waitForClaudeReadiness_polls_until_ready(): void {
 }
 
 function assert_tmux_waitForClaudeReadiness_lets_capture_errors_throw(): void {
-    spyOn(tmux_lib, "tmux_capturePane").mockImplementation(buildPyLambda(1, 2, throwTransientCaptureError));
+    spyOn(tmux_lib, "tmux_capturePane").mockImplementation(buildPyLambda(1, 2, triggerTransientCaptureError));
     spyOn(tmux_lib, "sleep").mockImplementation(buildPyLambda(1, 1, executeNothingWithSeconds));
     function waitForReadinessOnPane(): number {
         return tmux_lib.tmux_waitForClaudeReadiness("%9", 2);
@@ -101,12 +101,12 @@ function assert_tmux_waitForClaudeReadiness_captures_the_visible_screen_of_the_p
 
 function registerWaitForClaudeReadinessTests(): void {
     installTestHooks();
-    test("test_tmux_waitForClaudeReadiness_returns_zero_when_glyph_present_immediately", assert_tmux_waitForClaudeReadiness_returns_zero_when_glyph_present_immediately);
-    test("test_tmux_waitForClaudeReadiness_returns_one_on_timeout_and_logs_stderr", assert_tmux_waitForClaudeReadiness_returns_one_on_timeout_and_logs_stderr);
-    test("test_tmux_waitForClaudeReadiness_polls_until_ready", assert_tmux_waitForClaudeReadiness_polls_until_ready);
-    test("test_tmux_waitForClaudeReadiness_lets_capture_errors_throw", assert_tmux_waitForClaudeReadiness_lets_capture_errors_throw);
-    test("test_tmux_waitForClaudeReadiness_default_poll_count_is_120", assert_tmux_waitForClaudeReadiness_default_poll_count_is_120);
-    test("test_tmux_waitForClaudeReadiness_captures_the_visible_screen_of_the_pane", assert_tmux_waitForClaudeReadiness_captures_the_visible_screen_of_the_pane);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_returns_zero_when_glyph_present_immediately", assert_tmux_waitForClaudeReadiness_returns_zero_when_glyph_present_immediately);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_returns_one_on_timeout_and_logs_stderr", assert_tmux_waitForClaudeReadiness_returns_one_on_timeout_and_logs_stderr);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_polls_until_ready", assert_tmux_waitForClaudeReadiness_polls_until_ready);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_lets_capture_errors_throw", assert_tmux_waitForClaudeReadiness_lets_capture_errors_throw);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_default_poll_count_is_120", assert_tmux_waitForClaudeReadiness_default_poll_count_is_120);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_captures_the_visible_screen_of_the_pane", assert_tmux_waitForClaudeReadiness_captures_the_visible_screen_of_the_pane);
 }
 
 describe("tmux_waitForClaudeReadiness", registerWaitForClaudeReadinessTests);

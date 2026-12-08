@@ -1,7 +1,7 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
 import type { RunResult } from "../tmuxLibInternal.ts";
-import { getLiveTimeoutMs, wrapFakeRun, setStubRun, test, generateUniqueSuffix } from "./testTmuxLibHelpersA.ts";
+import { getLiveTimeoutMs, wrapFakeRun, setStubRun, registerTmuxTest, generateUniqueSuffix } from "./testTmuxLibHelpersA.ts";
 import { liveSessionTest, createLiveSessionFixture } from "./testTmuxLibHelpersB.ts";
 import { getCaptureStreams, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
@@ -63,12 +63,12 @@ function assert_sendEnter_returnsNonzero_onNonexistentTarget(): void {
 }
 
 function installRunRecorder(captured: { cmd: string[] | undefined; options: object | undefined }): void {
-    function recordCmdAndOptions(cmd: string[], options: object): RunResult {
+    function storeCmdAndOptions(cmd: string[], options: object): RunResult {
         captured.cmd = cmd;
         captured.options = options;
         return { returncode: 0, stdout: "ok-out\n", stderr: "" };
     }
-    spyOn(tmux_lib, "run").mockImplementation(wrapFakeRun(recordCmdAndOptions));
+    spyOn(tmux_lib, "run").mockImplementation(wrapFakeRun(storeCmdAndOptions));
 }
 
 function assert_tmux_setOption_invokes_tmux_set_option_with_passed_args_and_returns_zero_on_success(): void {
@@ -109,11 +109,11 @@ function assert_tmux_setOption_logs_caller_name_and_combined_output_to_stderr_wh
 
 function assert_tmux_setOption_passes_variadic_args_through_to_tmux_in_order(): void {
     const seen: { cmd: string[] | undefined } = { cmd: undefined };
-    function recordCmd(cmd: string[]): RunResult {
+    function storeCmd(cmd: string[]): RunResult {
         seen.cmd = cmd;
         return { returncode: 0, stdout: "", stderr: "" };
     }
-    spyOn(tmux_lib, "run").mockImplementation(wrapFakeRun(recordCmd));
+    spyOn(tmux_lib, "run").mockImplementation(wrapFakeRun(storeCmd));
     tmux_lib.tmux_setOption("-gqu", "-t", "session:0", "mouse", "off");
     expect(seen.cmd).toEqual(["tmux", "set-option", "-gqu", "-t", "session:0", "mouse", "off"]);
 }
@@ -130,16 +130,16 @@ function registerLiveTests(): void {
 
 function registerNonexistentTargetTests(): void {
     installTestHooks();
-    test("test_sendKeys_returnsNonzero_onNonexistentTarget", assert_sendKeys_returnsNonzero_onNonexistentTarget);
-    test("test_sendEnter_returnsNonzero_onNonexistentTarget", assert_sendEnter_returnsNonzero_onNonexistentTarget);
+    registerTmuxTest("test_sendKeys_returnsNonzero_onNonexistentTarget", assert_sendKeys_returnsNonzero_onNonexistentTarget);
+    registerTmuxTest("test_sendEnter_returnsNonzero_onNonexistentTarget", assert_sendEnter_returnsNonzero_onNonexistentTarget);
 }
 
 function registerSetOptionTests(): void {
     installTestHooks();
-    test("test_tmux_setOption_invokes_tmux_set_option_with_passed_args_and_returns_zero_on_success", assert_tmux_setOption_invokes_tmux_set_option_with_passed_args_and_returns_zero_on_success);
-    test("test_tmux_setOption_emits_no_output_when_tmux_succeeds_with_empty_stdout", assert_tmux_setOption_emits_no_output_when_tmux_succeeds_with_empty_stdout);
-    test("test_tmux_setOption_logs_caller_name_and_combined_output_to_stderr_when_tmux_fails", assert_tmux_setOption_logs_caller_name_and_combined_output_to_stderr_when_tmux_fails);
-    test("test_tmux_setOption_passes_variadic_args_through_to_tmux_in_order", assert_tmux_setOption_passes_variadic_args_through_to_tmux_in_order);
+    registerTmuxTest("test_tmux_setOption_invokes_tmux_set_option_with_passed_args_and_returns_zero_on_success", assert_tmux_setOption_invokes_tmux_set_option_with_passed_args_and_returns_zero_on_success);
+    registerTmuxTest("test_tmux_setOption_emits_no_output_when_tmux_succeeds_with_empty_stdout", assert_tmux_setOption_emits_no_output_when_tmux_succeeds_with_empty_stdout);
+    registerTmuxTest("test_tmux_setOption_logs_caller_name_and_combined_output_to_stderr_when_tmux_fails", assert_tmux_setOption_logs_caller_name_and_combined_output_to_stderr_when_tmux_fails);
+    registerTmuxTest("test_tmux_setOption_passes_variadic_args_through_to_tmux_in_order", assert_tmux_setOption_passes_variadic_args_through_to_tmux_in_order);
 }
 
 describe("live", registerLiveTests);

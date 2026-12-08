@@ -7,7 +7,7 @@ function getInnerFunctionCallerName(): string {
     return name;
 }
 
-function callInnerFunction(): string {
+function getOuterFunctionName(): string {
     const name: string = getInnerFunctionCallerName();
     return name;
 }
@@ -23,7 +23,7 @@ function assert_pyRepr_picks_the_quote_the_way_Python_does(): void {
 }
 
 function assert_callerName_names_the_function_that_called_the_caller(): void {
-    expect(callInnerFunction()).toBe("callInnerFunction");
+    expect(getOuterFunctionName()).toBe("getOuterFunctionName");
 }
 
 function assert_tmux_lib_exposes_every_tmux_lib_py_member(): void {

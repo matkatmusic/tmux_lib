@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { test } from "./testTmuxLibHelpersA.ts";
+import { registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function listWindowsMainLogsEditor(_session: string, ..._args: string[]): string[] {
@@ -59,18 +59,18 @@ function assert_tmux_paneHasTitle_uses_exact_match_not_substring(): void {
 
 function registerWindowExistsTests(): void {
     installTestHooks();
-    test("test_tmux_windowExists_returns_zero_when_window_name_appears_in_listed_windows", assert_tmux_windowExists_returns_zero_when_window_name_appears_in_listed_windows);
-    test("test_tmux_windowExists_returns_one_when_window_name_not_in_listed_windows", assert_tmux_windowExists_returns_one_when_window_name_not_in_listed_windows);
-    test("test_tmux_windowExists_uses_exact_match_not_substring", assert_tmux_windowExists_uses_exact_match_not_substring);
+    registerTmuxTest("test_tmux_windowExists_returns_zero_when_window_name_appears_in_listed_windows", assert_tmux_windowExists_returns_zero_when_window_name_appears_in_listed_windows);
+    registerTmuxTest("test_tmux_windowExists_returns_one_when_window_name_not_in_listed_windows", assert_tmux_windowExists_returns_one_when_window_name_not_in_listed_windows);
+    registerTmuxTest("test_tmux_windowExists_uses_exact_match_not_substring", assert_tmux_windowExists_uses_exact_match_not_substring);
 }
 
 // weak test (3): checks only the arguments a mocked internal helper receives
 
 function registerPaneHasTitleTests(): void {
     installTestHooks();
-    test("test_tmux_paneHasTitle_returns_zero_when_title_appears_in_listed_panes", assert_tmux_paneHasTitle_returns_zero_when_title_appears_in_listed_panes);
-    test("test_tmux_paneHasTitle_returns_one_when_title_not_in_listed_panes", assert_tmux_paneHasTitle_returns_one_when_title_not_in_listed_panes);
-    test("test_tmux_paneHasTitle_uses_exact_match_not_substring", assert_tmux_paneHasTitle_uses_exact_match_not_substring);
+    registerTmuxTest("test_tmux_paneHasTitle_returns_zero_when_title_appears_in_listed_panes", assert_tmux_paneHasTitle_returns_zero_when_title_appears_in_listed_panes);
+    registerTmuxTest("test_tmux_paneHasTitle_returns_one_when_title_not_in_listed_panes", assert_tmux_paneHasTitle_returns_one_when_title_not_in_listed_panes);
+    registerTmuxTest("test_tmux_paneHasTitle_uses_exact_match_not_substring", assert_tmux_paneHasTitle_uses_exact_match_not_substring);
 }
 
 // weak test (3): checks only the arguments and argument count a mocked internal helper receives

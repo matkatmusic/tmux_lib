@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
 import { tmux_lib_internal } from "../tmuxLibInternal.ts";
-import { setStubRun, test } from "./testTmuxLibHelpersA.ts";
+import { setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 // The top-level scenario that proved the "<module>" caller name is disabled: top-level code is not allowed in this file.
@@ -84,12 +84,12 @@ function assert_parity_fixed_arity_fake_raises_TypeError_on_a_wrong_argument_cou
 
 function registerParityTests(): void {
     installTestHooks();
-    test("parity_strip_uses_the_Python_isspace_set", assert_parity_strip_uses_the_Python_isspace_set);
-    test("parity_inputBoxHoldsText_strips_with_the_Python_whitespace_set", assert_parity_inputBoxHoldsText_strips_with_the_Python_whitespace_set);
-    test("parity_pyRepr_matches_Python_repr_for_strings", assert_parity_pyRepr_matches_Python_repr_for_strings);
-    test("parity_requireVersion_reads_non_ASCII_decimal_digits_like_Python_int", assert_parity_requireVersion_reads_non_ASCII_decimal_digits_like_Python_int);
-    test("parity_default_capture_collects_direct_writes_like_capsys", assert_parity_default_capture_collects_direct_writes_like_capsys);
-    test("parity_fixed_arity_fake_raises_TypeError_on_a_wrong_argument_count", assert_parity_fixed_arity_fake_raises_TypeError_on_a_wrong_argument_count);
+    registerTmuxTest("parity_strip_uses_the_Python_isspace_set", assert_parity_strip_uses_the_Python_isspace_set);
+    registerTmuxTest("parity_inputBoxHoldsText_strips_with_the_Python_whitespace_set", assert_parity_inputBoxHoldsText_strips_with_the_Python_whitespace_set);
+    registerTmuxTest("parity_pyRepr_matches_Python_repr_for_strings", assert_parity_pyRepr_matches_Python_repr_for_strings);
+    registerTmuxTest("parity_requireVersion_reads_non_ASCII_decimal_digits_like_Python_int", assert_parity_requireVersion_reads_non_ASCII_decimal_digits_like_Python_int);
+    registerTmuxTest("parity_default_capture_collects_direct_writes_like_capsys", assert_parity_default_capture_collects_direct_writes_like_capsys);
+    registerTmuxTest("parity_fixed_arity_fake_raises_TypeError_on_a_wrong_argument_count", assert_parity_fixed_arity_fake_raises_TypeError_on_a_wrong_argument_count);
 }
 
 describe("parity", registerParityTests);

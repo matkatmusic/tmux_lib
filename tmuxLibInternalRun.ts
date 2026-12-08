@@ -54,7 +54,7 @@ function readKnownOsErrorCode(error: unknown): string {
 }
 
 // Python reports the first error that is not "missing", else the last error.
-function pickOsErrorCode(codes: string[]): string {
+function selectOsErrorCode(codes: string[]): string {
     for (const code of codes) {
         const isMissing: boolean = code === "ENOENT" || code === "ENOTDIR";
         if (!isMissing)
@@ -75,7 +75,7 @@ function spawnFirstFoundProgram(argv: string[], options: BytesRunOptions | TextR
             codes.push(readKnownOsErrorCode(e));
         }
     }
-    throw buildOsError(pickOsErrorCode(codes), argv[0]!);
+    throw buildOsError(selectOsErrorCode(codes), argv[0]!);
 }
 
 function computeReturncode(proc: Bun.SyncSubprocess): number {

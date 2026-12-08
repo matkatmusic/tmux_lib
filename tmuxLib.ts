@@ -40,7 +40,7 @@ function executeInternalRun(argv: string[], options: BytesRunOptions | TextRunOp
     return tmux_lib_internal.run(argv, options as BytesRunOptions);
 }
 
-function sleepForSeconds(seconds: number): void {
+function waitForSeconds(seconds: number): void {
     Bun.sleepSync(seconds * 1000);
 }
 
@@ -65,7 +65,7 @@ export class tmux_lib extends buildTmuxLibBase() {
 
     // Side-effect seams (Python: subprocess.run, time.sleep, print(file=sys.stderr), print).
     public static run: RunFn = executeInternalRun as RunFn;
-    public static sleep = sleepForSeconds;
+    public static sleep = waitForSeconds;
     public static stderrWrite = writeToStderr;
     public static stdoutWrite = writeToStdout;
 

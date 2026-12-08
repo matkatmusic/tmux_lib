@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { setStubRun, test } from "./testTmuxLibHelpersA.ts";
+import { setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function assert_tmux_killSession_invokes_tmux_kill_session_with_dash_t_target(): void {
@@ -89,23 +89,23 @@ function assert_tmux_killWindow_returns_nonzero_and_logs_caller_when_window_miss
 
 function registerKillSessionTests(): void {
     installTestHooks();
-    test("test_tmux_killSession_invokes_tmux_kill_session_with_dash_t_target", assert_tmux_killSession_invokes_tmux_kill_session_with_dash_t_target);
-    test("test_tmux_killSession_returns_zero_on_success", assert_tmux_killSession_returns_zero_on_success);
-    test("test_tmux_killSession_returns_nonzero_and_logs_caller_when_kill_fails", assert_tmux_killSession_returns_nonzero_and_logs_caller_when_kill_fails);
+    registerTmuxTest("test_tmux_killSession_invokes_tmux_kill_session_with_dash_t_target", assert_tmux_killSession_invokes_tmux_kill_session_with_dash_t_target);
+    registerTmuxTest("test_tmux_killSession_returns_zero_on_success", assert_tmux_killSession_returns_zero_on_success);
+    registerTmuxTest("test_tmux_killSession_returns_nonzero_and_logs_caller_when_kill_fails", assert_tmux_killSession_returns_nonzero_and_logs_caller_when_kill_fails);
 }
 
 function registerKillPaneTests(): void {
     installTestHooks();
-    test("test_tmux_killPane_invokes_tmux_kill_pane_with_dash_t_target", assert_tmux_killPane_invokes_tmux_kill_pane_with_dash_t_target);
-    test("test_tmux_killPane_returns_zero_on_success", assert_tmux_killPane_returns_zero_on_success);
-    test("test_tmux_killPane_returns_nonzero_and_logs_caller_when_kill_fails", assert_tmux_killPane_returns_nonzero_and_logs_caller_when_kill_fails);
+    registerTmuxTest("test_tmux_killPane_invokes_tmux_kill_pane_with_dash_t_target", assert_tmux_killPane_invokes_tmux_kill_pane_with_dash_t_target);
+    registerTmuxTest("test_tmux_killPane_returns_zero_on_success", assert_tmux_killPane_returns_zero_on_success);
+    registerTmuxTest("test_tmux_killPane_returns_nonzero_and_logs_caller_when_kill_fails", assert_tmux_killPane_returns_nonzero_and_logs_caller_when_kill_fails);
 }
 
 function registerKillWindowTests(): void {
     installTestHooks();
-    test("test_tmux_killWindow_invokes_tmux_kill_window_with_dash_t_target", assert_tmux_killWindow_invokes_tmux_kill_window_with_dash_t_target);
-    test("test_tmux_killWindow_returns_zero_on_success", assert_tmux_killWindow_returns_zero_on_success);
-    test("test_tmux_killWindow_returns_nonzero_and_logs_caller_when_window_missing", assert_tmux_killWindow_returns_nonzero_and_logs_caller_when_window_missing);
+    registerTmuxTest("test_tmux_killWindow_invokes_tmux_kill_window_with_dash_t_target", assert_tmux_killWindow_invokes_tmux_kill_window_with_dash_t_target);
+    registerTmuxTest("test_tmux_killWindow_returns_zero_on_success", assert_tmux_killWindow_returns_zero_on_success);
+    registerTmuxTest("test_tmux_killWindow_returns_nonzero_and_logs_caller_when_window_missing", assert_tmux_killWindow_returns_nonzero_and_logs_caller_when_window_missing);
 }
 
 describe("tmux_killSession", registerKillSessionTests);

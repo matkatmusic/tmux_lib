@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
 import { tmux_lib_internal, type RunResult } from "../tmuxLibInternal.ts";
-import { getLiveTimeoutMs, executeRealTmux, test } from "./testTmuxLibHelpersA.ts";
+import { getLiveTimeoutMs, executeRealTmux, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { createSessionOptsFixture } from "./testTmuxLibHelpersB.ts";
 import { getCaptureStreams, stopRealSession, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
@@ -71,13 +71,13 @@ function assert_setOptionForTarget_accepts_valid_session_option(): void {
 
 function registerLiveSetOptionTests(): void {
     installTestHooks();
-    test("test_setOptionForWindow_rejects_nonexistent_window", assert_setOptionForWindow_rejects_nonexistent_window, getLiveTimeoutMs());
-    test("test_setOptionForWindow_accepts_valid_window_option", assert_setOptionForWindow_accepts_valid_window_option, getLiveTimeoutMs());
-    test("test_setOptionGlobally_rejects_invalid_option", assert_setOptionGlobally_rejects_invalid_option, getLiveTimeoutMs());
-    test("test_setOptionGlobally_accepts_valid_global_option", assert_setOptionGlobally_accepts_valid_global_option, getLiveTimeoutMs());
-    test("test_setOptionForTarget_rejects_nonexistent_target", assert_setOptionForTarget_rejects_nonexistent_target, getLiveTimeoutMs());
-    test("test_setOptionForTarget_rejects_invalid_option", assert_setOptionForTarget_rejects_invalid_option, getLiveTimeoutMs());
-    test("test_setOptionForTarget_accepts_valid_session_option", assert_setOptionForTarget_accepts_valid_session_option, getLiveTimeoutMs());
+    registerTmuxTest("test_setOptionForWindow_rejects_nonexistent_window", assert_setOptionForWindow_rejects_nonexistent_window, getLiveTimeoutMs());
+    registerTmuxTest("test_setOptionForWindow_accepts_valid_window_option", assert_setOptionForWindow_accepts_valid_window_option, getLiveTimeoutMs());
+    registerTmuxTest("test_setOptionGlobally_rejects_invalid_option", assert_setOptionGlobally_rejects_invalid_option, getLiveTimeoutMs());
+    registerTmuxTest("test_setOptionGlobally_accepts_valid_global_option", assert_setOptionGlobally_accepts_valid_global_option, getLiveTimeoutMs());
+    registerTmuxTest("test_setOptionForTarget_rejects_nonexistent_target", assert_setOptionForTarget_rejects_nonexistent_target, getLiveTimeoutMs());
+    registerTmuxTest("test_setOptionForTarget_rejects_invalid_option", assert_setOptionForTarget_rejects_invalid_option, getLiveTimeoutMs());
+    registerTmuxTest("test_setOptionForTarget_accepts_valid_session_option", assert_setOptionForTarget_accepts_valid_session_option, getLiveTimeoutMs());
 }
 
 describe("live set option", registerLiveSetOptionTests);

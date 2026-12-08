@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { setStubRun, test } from "./testTmuxLibHelpersA.ts";
+import { setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function assert_tmux_sendKeys_invokes_tmux_send_keys_with_dash_t_target_then_text(): void {
@@ -94,24 +94,24 @@ function assert_tmux_sendCtrlC_returns_nonzero_and_logs_caller_when_target_missi
 
 function registerSendKeysTests(): void {
     installTestHooks();
-    test("test_tmux_sendKeys_invokes_tmux_send_keys_with_dash_t_target_then_text", assert_tmux_sendKeys_invokes_tmux_send_keys_with_dash_t_target_then_text);
-    test("test_tmux_sendKeys_returns_zero_on_success", assert_tmux_sendKeys_returns_zero_on_success);
-    test("test_tmux_sendKeys_returns_nonzero_and_logs_caller_when_target_missing", assert_tmux_sendKeys_returns_nonzero_and_logs_caller_when_target_missing);
-    test("test_tmux_sendKeys_passes_text_with_special_chars_unchanged", assert_tmux_sendKeys_passes_text_with_special_chars_unchanged);
+    registerTmuxTest("test_tmux_sendKeys_invokes_tmux_send_keys_with_dash_t_target_then_text", assert_tmux_sendKeys_invokes_tmux_send_keys_with_dash_t_target_then_text);
+    registerTmuxTest("test_tmux_sendKeys_returns_zero_on_success", assert_tmux_sendKeys_returns_zero_on_success);
+    registerTmuxTest("test_tmux_sendKeys_returns_nonzero_and_logs_caller_when_target_missing", assert_tmux_sendKeys_returns_nonzero_and_logs_caller_when_target_missing);
+    registerTmuxTest("test_tmux_sendKeys_passes_text_with_special_chars_unchanged", assert_tmux_sendKeys_passes_text_with_special_chars_unchanged);
 }
 
 function registerSendEnterTests(): void {
     installTestHooks();
-    test("test_tmux_sendEnter_invokes_tmux_send_keys_with_dash_t_target_and_literal_Enter_token", assert_tmux_sendEnter_invokes_tmux_send_keys_with_dash_t_target_and_literal_Enter_token);
-    test("test_tmux_sendEnter_returns_zero_on_success", assert_tmux_sendEnter_returns_zero_on_success);
-    test("test_tmux_sendEnter_returns_nonzero_and_logs_caller_when_target_missing", assert_tmux_sendEnter_returns_nonzero_and_logs_caller_when_target_missing);
+    registerTmuxTest("test_tmux_sendEnter_invokes_tmux_send_keys_with_dash_t_target_and_literal_Enter_token", assert_tmux_sendEnter_invokes_tmux_send_keys_with_dash_t_target_and_literal_Enter_token);
+    registerTmuxTest("test_tmux_sendEnter_returns_zero_on_success", assert_tmux_sendEnter_returns_zero_on_success);
+    registerTmuxTest("test_tmux_sendEnter_returns_nonzero_and_logs_caller_when_target_missing", assert_tmux_sendEnter_returns_nonzero_and_logs_caller_when_target_missing);
 }
 
 function registerSendCtrlCTests(): void {
     installTestHooks();
-    test("test_tmux_sendCtrlC_invokes_tmux_send_keys_with_dash_t_target_and_literal_C_dash_c_token", assert_tmux_sendCtrlC_invokes_tmux_send_keys_with_dash_t_target_and_literal_C_dash_c_token);
-    test("test_tmux_sendCtrlC_returns_zero_on_success", assert_tmux_sendCtrlC_returns_zero_on_success);
-    test("test_tmux_sendCtrlC_returns_nonzero_and_logs_caller_when_target_missing", assert_tmux_sendCtrlC_returns_nonzero_and_logs_caller_when_target_missing);
+    registerTmuxTest("test_tmux_sendCtrlC_invokes_tmux_send_keys_with_dash_t_target_and_literal_C_dash_c_token", assert_tmux_sendCtrlC_invokes_tmux_send_keys_with_dash_t_target_and_literal_C_dash_c_token);
+    registerTmuxTest("test_tmux_sendCtrlC_returns_zero_on_success", assert_tmux_sendCtrlC_returns_zero_on_success);
+    registerTmuxTest("test_tmux_sendCtrlC_returns_nonzero_and_logs_caller_when_target_missing", assert_tmux_sendCtrlC_returns_nonzero_and_logs_caller_when_target_missing);
 }
 
 describe("tmux_sendKeys", registerSendKeysTests);

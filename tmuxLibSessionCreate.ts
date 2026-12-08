@@ -1,7 +1,7 @@
 import { tmux_lib } from "./tmuxLib.ts";
 
 // Runs `tmux new-session -s <name>` attached to this terminal; blocks until it ends. Extra args pass through.
-export function tmux_newAttachedSession(session_name: string, ...extra_args: string[]): number {
+export function tmux_createAttachedSession(session_name: string, ...extra_args: string[]): number {
     const cmd: string[] = ["tmux", "new-session", "-s", session_name, ...extra_args];
     const result: { returncode: number } = tmux_lib.run(cmd, { check: false });
     if (result.returncode !== 0) {
@@ -26,7 +26,7 @@ function createWindowWithKeepalive(session: string, window: string, cwd: string,
 }
 
 // Ensures the session and window exist with a titled keepalive pane; applies options on first creation.
-export function tmux_ensureSession(session: string, window: string, cwd: string, keepalive_cmd: string, keepalive_title: string): number {
+export function tmux_createMissingSession(session: string, window: string, cwd: string, keepalive_cmd: string, keepalive_title: string): number {
     const hasSession: number = tmux_lib.tmux_hasSession(session);
     if (hasSession !== 0) {
         createSessionWithKeepalive(session, window, cwd, keepalive_cmd, keepalive_title);

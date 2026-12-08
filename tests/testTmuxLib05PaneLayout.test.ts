@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { getLiveTimeoutMs, test } from "./testTmuxLibHelpersA.ts";
+import { getLiveTimeoutMs, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getFirstPaneId, createLayoutSessionFixture, createSessionPanesFixture } from "./testTmuxLibHelpersB.ts";
 import { getCaptureStreams, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
@@ -85,15 +85,15 @@ function assert_retile_nonexistentTarget_fails(): void {
 
 function registerLivePaneAndLayoutTests(): void {
     installTestHooks();
-    test("test_selectPane_byKnownPaneId_succeeds", assert_selectPane_byKnownPaneId_succeeds, getLiveTimeoutMs());
-    test("test_setPaneTitle_succeeds", assert_setPaneTitle_succeeds, getLiveTimeoutMs());
-    test("test_setPaneTitle_roundTripsThroughListPanes", assert_setPaneTitle_roundTripsThroughListPanes, getLiveTimeoutMs());
-    test("test_selectPane_failsOnNonexistentTarget", assert_selectPane_failsOnNonexistentTarget, getLiveTimeoutMs());
-    test("test_selectLayout_tiled_succeeds", assert_selectLayout_tiled_succeeds, getLiveTimeoutMs());
-    test("test_selectLayout_evenHorizontal_succeeds", assert_selectLayout_evenHorizontal_succeeds, getLiveTimeoutMs());
-    test("test_selectLayout_invalidName_fails", assert_selectLayout_invalidName_fails, getLiveTimeoutMs());
-    test("test_retile_succeeds", assert_retile_succeeds, getLiveTimeoutMs());
-    test("test_retile_nonexistentTarget_fails", assert_retile_nonexistentTarget_fails, getLiveTimeoutMs());
+    registerTmuxTest("test_selectPane_byKnownPaneId_succeeds", assert_selectPane_byKnownPaneId_succeeds, getLiveTimeoutMs());
+    registerTmuxTest("test_setPaneTitle_succeeds", assert_setPaneTitle_succeeds, getLiveTimeoutMs());
+    registerTmuxTest("test_setPaneTitle_roundTripsThroughListPanes", assert_setPaneTitle_roundTripsThroughListPanes, getLiveTimeoutMs());
+    registerTmuxTest("test_selectPane_failsOnNonexistentTarget", assert_selectPane_failsOnNonexistentTarget, getLiveTimeoutMs());
+    registerTmuxTest("test_selectLayout_tiled_succeeds", assert_selectLayout_tiled_succeeds, getLiveTimeoutMs());
+    registerTmuxTest("test_selectLayout_evenHorizontal_succeeds", assert_selectLayout_evenHorizontal_succeeds, getLiveTimeoutMs());
+    registerTmuxTest("test_selectLayout_invalidName_fails", assert_selectLayout_invalidName_fails, getLiveTimeoutMs());
+    registerTmuxTest("test_retile_succeeds", assert_retile_succeeds, getLiveTimeoutMs());
+    registerTmuxTest("test_retile_nonexistentTarget_fails", assert_retile_nonexistentTarget_fails, getLiveTimeoutMs());
 }
 
 describe("live pane and layout", registerLivePaneAndLayoutTests);

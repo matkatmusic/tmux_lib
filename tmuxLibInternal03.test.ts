@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { tmux_lib_internal, type RunResult } from "./tmuxLibInternal.ts";
-import { getLiveTimeoutMs, executeRealTmux, generateUniqueSuffix, test as liveTest } from "./tests/testTmuxLibHelpersA.ts";
+import { getLiveTimeoutMs, executeRealTmux, generateUniqueSuffix, registerTmuxTest as liveTest } from "./tests/testTmuxLibHelpersA.ts";
 import { addTeardown, installTestHooks } from "./tests/testTmuxLibHelpersC.ts";
 import { setInternalRunStub, setInternalRunThrow } from "./tests/testTmuxLibInternalHelpers.ts";
 
@@ -37,7 +37,7 @@ function assert_session_exists_is_false_when_tmux_is_missing(): void {
     expect(tmux_lib_internal._tmux_session_exists("s")).toBe(false);
 }
 
-function killRealSessionById(sessionId: string): void {
+function stopRealSessionById(sessionId: string): void {
     executeRealTmux("kill-session", "-t", sessionId);
 }
 
@@ -46,7 +46,7 @@ function createRealSessionAndGetId(session_name: string): string {
     const result: RunResult = executeRealTmux("new-session", "-d", "-P", "-F", "#{session_id}", "-s", session_name);
     expect(result.returncode).toBe(0);
     const sessionId: string = result.stdout.trim();
-    addTeardown(killRealSessionById.bind(null, sessionId));
+    addTeardown(stopRealSessionById.bind(null, sessionId));
     return sessionId;
 }
 

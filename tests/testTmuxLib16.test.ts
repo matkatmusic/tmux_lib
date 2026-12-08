@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, setSystemTime, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { test } from "./testTmuxLibHelpersA.ts";
+import { registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function resetSystemClock(): void {
@@ -98,10 +98,10 @@ function assert_tmux_waitForPaneClose_returns_true_once_the_pane_is_gone(): void
     const sleeps: number[] = installFakeClock();
     const keys: string[] = installFakeKeys();
     const answers: boolean[] = [true, true, false];
-    function shiftPaneExistsAnswer(_p: string): boolean {
+    function getShiftedPaneExistsAnswer(_p: string): boolean {
         return answers.shift()!;
     }
-    spyOn(tmux_lib, "tmux_paneExists").mockImplementation(buildPyLambda(1, 1, shiftPaneExistsAnswer));
+    spyOn(tmux_lib, "tmux_paneExists").mockImplementation(buildPyLambda(1, 1, getShiftedPaneExistsAnswer));
     installFakeScreens(["Esc to cancel"]);
     expect(tmux_lib.tmux_waitForPaneClose("%3", 60)).toBe(true);
     expect(sleeps).toEqual([1, 1]);
@@ -123,13 +123,13 @@ function assert_tmux_waitForPaneClose_returns_false_on_timeout(): void {
 function registerWaitTests(): void {
     installTestHooks();
     afterEach(resetSystemClock);
-    test("test_tmux_waitForTurnEnd_returns_after_quiet_for_the_settle_time", assert_tmux_waitForTurnEnd_returns_after_quiet_for_the_settle_time);
-    test("test_tmux_waitForTurnEnd_restarts_the_quiet_timer_on_new_activity", assert_tmux_waitForTurnEnd_restarts_the_quiet_timer_on_new_activity);
-    test("test_tmux_waitForTurnEnd_throws_with_pane_text_when_nothing_settles", assert_tmux_waitForTurnEnd_throws_with_pane_text_when_nothing_settles);
-    test("test_tmux_waitForTurnEnd_answers_a_dialog_and_waits_one_second", assert_tmux_waitForTurnEnd_answers_a_dialog_and_waits_one_second);
-    test("test_tmux_waitForTurnEnd_returns_the_first_watch_regex_match", assert_tmux_waitForTurnEnd_returns_the_first_watch_regex_match);
-    test("test_tmux_waitForPaneClose_returns_true_once_the_pane_is_gone", assert_tmux_waitForPaneClose_returns_true_once_the_pane_is_gone);
-    test("test_tmux_waitForPaneClose_returns_false_on_timeout", assert_tmux_waitForPaneClose_returns_false_on_timeout);
+    registerTmuxTest("test_tmux_waitForTurnEnd_returns_after_quiet_for_the_settle_time", assert_tmux_waitForTurnEnd_returns_after_quiet_for_the_settle_time);
+    registerTmuxTest("test_tmux_waitForTurnEnd_restarts_the_quiet_timer_on_new_activity", assert_tmux_waitForTurnEnd_restarts_the_quiet_timer_on_new_activity);
+    registerTmuxTest("test_tmux_waitForTurnEnd_throws_with_pane_text_when_nothing_settles", assert_tmux_waitForTurnEnd_throws_with_pane_text_when_nothing_settles);
+    registerTmuxTest("test_tmux_waitForTurnEnd_answers_a_dialog_and_waits_one_second", assert_tmux_waitForTurnEnd_answers_a_dialog_and_waits_one_second);
+    registerTmuxTest("test_tmux_waitForTurnEnd_returns_the_first_watch_regex_match", assert_tmux_waitForTurnEnd_returns_the_first_watch_regex_match);
+    registerTmuxTest("test_tmux_waitForPaneClose_returns_true_once_the_pane_is_gone", assert_tmux_waitForPaneClose_returns_true_once_the_pane_is_gone);
+    registerTmuxTest("test_tmux_waitForPaneClose_returns_false_on_timeout", assert_tmux_waitForPaneClose_returns_false_on_timeout);
 }
 
 describe("wait", registerWaitTests);

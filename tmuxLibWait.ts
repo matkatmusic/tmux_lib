@@ -73,7 +73,7 @@ function executeTurnPoll(pane_target: string, state: TurnState, busy_regex: RegE
 }
 
 // Answers a dialog in `screen` with Down, Enter or Right. True if a dialog was shown.
-function tmux_answerDialog(pane_target: string, screen: string): boolean {
+function tmux_sendDialogAnswer(pane_target: string, screen: string): boolean {
     const is_trust_prompt: boolean = isTrustPromptScreen(screen);
     const is_review_screen: boolean = screen.includes("Ready to submit your answers?");
     const is_dialog: boolean = screen.includes("Esc to cancel") || is_trust_prompt || is_review_screen;
@@ -123,7 +123,7 @@ function tmux_waitForPaneClose(pane_target: string, timeout_seconds: number): bo
 }
 
 interface TmuxLibWait {
-    tmux_answerDialog: typeof tmux_answerDialog;
+    tmux_answerDialog: typeof tmux_sendDialogAnswer;
     tmux_waitForClaudeReadiness: typeof tmux_waitForClaudeReadiness;
     tmux_waitForTurnEnd: typeof tmux_waitForTurnEnd;
     tmux_waitForPaneClose: typeof tmux_waitForPaneClose;
@@ -131,7 +131,7 @@ interface TmuxLibWait {
 
 export function getTmuxLibWait(): TmuxLibWait {
     return {
-        tmux_answerDialog,
+        tmux_answerDialog: tmux_sendDialogAnswer,
         tmux_waitForClaudeReadiness,
         tmux_waitForTurnEnd,
         tmux_waitForPaneClose,

@@ -10,10 +10,10 @@ import { addTeardown, buildPyLambda } from "./testTmuxLibHelpersC.ts";
 function replaceStdinWithPayload(payload: string): void {
     const original: PropertyDescriptor | undefined = Object.getOwnPropertyDescriptor(process, "stdin");
     Object.defineProperty(process, "stdin", { value: Readable.from([payload]), configurable: true });
-    function restoreOriginalStdin(): void {
+    function resetStdinToOriginal(): void {
         Object.defineProperty(process, "stdin", original!);
     }
-    addTeardown(restoreOriginalStdin);
+    addTeardown(resetStdinToOriginal);
 }
 
 export { replaceStdinWithPayload as _stdin };

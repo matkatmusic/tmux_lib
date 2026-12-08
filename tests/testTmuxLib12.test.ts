@@ -1,6 +1,6 @@
 import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { setStubRun, test } from "./testTmuxLibHelpersA.ts";
+import { setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function assert_tmux_listPanes_uses_default_pane_id_and_title_format_when_no_extras_given(): void {
@@ -81,20 +81,20 @@ function assert_tmux_listWindows_returns_empty_list_and_logs_caller_when_session
 
 function registerListPanesTests(): void {
     installTestHooks();
-    test("test_tmux_listPanes_uses_default_pane_id_and_title_format_when_no_extras_given", assert_tmux_listPanes_uses_default_pane_id_and_title_format_when_no_extras_given);
-    test("test_tmux_listPanes_passes_extra_args_through_when_extras_given_and_omits_default_format", assert_tmux_listPanes_passes_extra_args_through_when_extras_given_and_omits_default_format);
-    test("test_tmux_listPanes_returns_one_string_per_pane_line", assert_tmux_listPanes_returns_one_string_per_pane_line);
-    test("test_tmux_listPanes_returns_empty_list_when_no_panes_in_stdout", assert_tmux_listPanes_returns_empty_list_when_no_panes_in_stdout);
-    test("test_tmux_listPanes_returns_empty_list_and_logs_caller_when_target_missing", assert_tmux_listPanes_returns_empty_list_and_logs_caller_when_target_missing);
+    registerTmuxTest("test_tmux_listPanes_uses_default_pane_id_and_title_format_when_no_extras_given", assert_tmux_listPanes_uses_default_pane_id_and_title_format_when_no_extras_given);
+    registerTmuxTest("test_tmux_listPanes_passes_extra_args_through_when_extras_given_and_omits_default_format", assert_tmux_listPanes_passes_extra_args_through_when_extras_given_and_omits_default_format);
+    registerTmuxTest("test_tmux_listPanes_returns_one_string_per_pane_line", assert_tmux_listPanes_returns_one_string_per_pane_line);
+    registerTmuxTest("test_tmux_listPanes_returns_empty_list_when_no_panes_in_stdout", assert_tmux_listPanes_returns_empty_list_when_no_panes_in_stdout);
+    registerTmuxTest("test_tmux_listPanes_returns_empty_list_and_logs_caller_when_target_missing", assert_tmux_listPanes_returns_empty_list_and_logs_caller_when_target_missing);
 }
 
 function registerListWindowsTests(): void {
     installTestHooks();
-    test("test_tmux_listWindows_uses_default_window_index_and_name_format_when_no_extras_given", assert_tmux_listWindows_uses_default_window_index_and_name_format_when_no_extras_given);
-    test("test_tmux_listWindows_passes_extra_args_through_when_extras_given_and_omits_default_format", assert_tmux_listWindows_passes_extra_args_through_when_extras_given_and_omits_default_format);
-    test("test_tmux_listWindows_returns_one_string_per_window_line", assert_tmux_listWindows_returns_one_string_per_window_line);
-    test("test_tmux_listWindows_returns_empty_list_when_no_windows_in_stdout", assert_tmux_listWindows_returns_empty_list_when_no_windows_in_stdout);
-    test("test_tmux_listWindows_returns_empty_list_and_logs_caller_when_session_missing", assert_tmux_listWindows_returns_empty_list_and_logs_caller_when_session_missing);
+    registerTmuxTest("test_tmux_listWindows_uses_default_window_index_and_name_format_when_no_extras_given", assert_tmux_listWindows_uses_default_window_index_and_name_format_when_no_extras_given);
+    registerTmuxTest("test_tmux_listWindows_passes_extra_args_through_when_extras_given_and_omits_default_format", assert_tmux_listWindows_passes_extra_args_through_when_extras_given_and_omits_default_format);
+    registerTmuxTest("test_tmux_listWindows_returns_one_string_per_window_line", assert_tmux_listWindows_returns_one_string_per_window_line);
+    registerTmuxTest("test_tmux_listWindows_returns_empty_list_when_no_windows_in_stdout", assert_tmux_listWindows_returns_empty_list_when_no_windows_in_stdout);
+    registerTmuxTest("test_tmux_listWindows_returns_empty_list_and_logs_caller_when_session_missing", assert_tmux_listWindows_returns_empty_list_and_logs_caller_when_session_missing);
 }
 
 describe("tmux_listPanes", registerListPanesTests);

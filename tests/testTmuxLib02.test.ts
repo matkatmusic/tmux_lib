@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { buildIter, test } from "./testTmuxLibHelpersA.ts";
+import { buildIter, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function waitWithoutSleeping(_s: number): void {}
@@ -82,10 +82,10 @@ function assert_tmux_sendAndSubmit_resends_enter_while_input_box_holds_text(): v
 
 function registerSendAndSubmitTests(): void {
     installTestHooks();
-    test("test_tmux_sendAndSubmit_sleeps_between_sendKeys_and_sendEnter", assert_tmux_sendAndSubmit_sleeps_between_sendKeys_and_sendEnter);
-    test("test_tmux_inputBoxHoldsText_true_when_prompt_line_has_content", assert_tmux_inputBoxHoldsText_true_when_prompt_line_has_content);
-    test("test_tmux_inputBoxHoldsText_false_when_prompt_line_empty", assert_tmux_inputBoxHoldsText_false_when_prompt_line_empty);
-    test("test_tmux_sendAndSubmit_resends_enter_while_input_box_holds_text", assert_tmux_sendAndSubmit_resends_enter_while_input_box_holds_text);
+    registerTmuxTest("test_tmux_sendAndSubmit_sleeps_between_sendKeys_and_sendEnter", assert_tmux_sendAndSubmit_sleeps_between_sendKeys_and_sendEnter);
+    registerTmuxTest("test_tmux_inputBoxHoldsText_true_when_prompt_line_has_content", assert_tmux_inputBoxHoldsText_true_when_prompt_line_has_content);
+    registerTmuxTest("test_tmux_inputBoxHoldsText_false_when_prompt_line_empty", assert_tmux_inputBoxHoldsText_false_when_prompt_line_empty);
+    registerTmuxTest("test_tmux_sendAndSubmit_resends_enter_while_input_box_holds_text", assert_tmux_sendAndSubmit_resends_enter_while_input_box_holds_text);
 }
 
 describe("tmux_sendAndSubmit and tmux_inputBoxHoldsText", registerSendAndSubmitTests);

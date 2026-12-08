@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { tmux_lib } from "./tmuxLib.ts";
 import type { RunResult } from "./tmuxLibInternal.ts";
 import { getTmuxLibSession } from "./tmuxLibSession.ts";
-import { getLiveTimeoutMs, executeRealTmux, generateUniqueSuffix, setStubRun, test as liveTest } from "./tests/testTmuxLibHelpersA.ts";
+import { getLiveTimeoutMs, executeRealTmux, generateUniqueSuffix, setStubRun, registerTmuxTest as liveTest } from "./tests/testTmuxLibHelpersA.ts";
 import { addTeardown, installTestHooks } from "./tests/testTmuxLibHelpersC.ts";
 
 function assert_tmux_killSession_runs_kill_session_for_the_named_session(): void {

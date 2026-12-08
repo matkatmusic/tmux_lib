@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { setStubRun, test } from "./testTmuxLibHelpersA.ts";
+import { setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function waitWithoutSleeping(): void {}
@@ -54,7 +54,7 @@ function executeEnsureKeepalivePane(): unknown {
 }
 
 function executeEnsureSession(): unknown {
-    return tmux_lib.tmux_ensureSession("s", "w", "/tmp", "cmd", "title");
+    return tmux_lib.tmux_createMissingSession("s", "w", "/tmp", "cmd", "title");
 }
 
 function executeWaitForClaudeReadiness(): unknown {
@@ -67,7 +67,7 @@ function executeBackgroundKill(): unknown {
 
 function buildFirstNestedLibraryCalls(): Array<[string, () => unknown]> {
     return [
-        ["tmux_windowExists", executeWindowExists],
+        ["tmux_existsWindowNamed", executeWindowExists],
         ["tmux_matchPaneTitle", executePaneHasTitle],
         ["tmux_setOptionForTarget", executeSetOptionForTarget],
         ["tmux_setOptionGlobally", executeSetOptionGlobally],
@@ -122,9 +122,9 @@ function assert_parity_caller_name_for_nested_library_calls_is_the_calling_libra
 
 function registerCallerNameParityTests(): void {
     installTestHooks();
-    test("parity_caller_name_is_the_named_outer_function", assert_parity_caller_name_is_the_named_outer_function);
-    test("parity_caller_name_is_the_object_method_name", assert_parity_caller_name_is_the_object_method_name);
-    test("parity_caller_name_for_nested_library_calls_is_the_calling_library_function", assert_parity_caller_name_for_nested_library_calls_is_the_calling_library_function);
+    registerTmuxTest("parity_caller_name_is_the_named_outer_function", assert_parity_caller_name_is_the_named_outer_function);
+    registerTmuxTest("parity_caller_name_is_the_object_method_name", assert_parity_caller_name_is_the_object_method_name);
+    registerTmuxTest("parity_caller_name_for_nested_library_calls_is_the_calling_library_function", assert_parity_caller_name_for_nested_library_calls_is_the_calling_library_function);
 }
 
 describe("parity", registerCallerNameParityTests);

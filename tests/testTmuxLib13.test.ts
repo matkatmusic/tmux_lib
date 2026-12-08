@@ -1,7 +1,7 @@
 import { describe, expect } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
 import { tmux_lib_internal, type RunResult } from "../tmuxLibInternal.ts";
-import { getLiveTimeoutMs, test } from "./testTmuxLibHelpersA.ts";
+import { getLiveTimeoutMs, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { createSessionNameFixture, createSessionPanesFixture } from "./testTmuxLibHelpersB.ts";
 import { installTestHooks } from "./testTmuxLibHelpersC.ts";
 
@@ -118,27 +118,27 @@ function assert_parity_missing_binary_is_FileNotFoundError(): void {
 
 function registerLiveTests(): void {
     installTestHooks();
-    test("test_hasSession_returnsFalse_afterKill", assert_hasSession_returnsFalse_afterKill, getLiveTimeoutMs());
-    test("test_hasSession_returnsFalse_forNonexistentSession", assert_hasSession_returnsFalse_forNonexistentSession, getLiveTimeoutMs());
-    test("test_hasSession_returnsTrue_forExistingSession", assert_hasSession_returnsTrue_forExistingSession, getLiveTimeoutMs());
-    test("test_listPanes_newSession_hasOnePane", assert_listPanes_newSession_hasOnePane, getLiveTimeoutMs());
-    test("test_listPanes_afterNewPane_hasTwoPanes", assert_listPanes_afterNewPane_hasTwoPanes, getLiveTimeoutMs());
+    registerTmuxTest("test_hasSession_returnsFalse_afterKill", assert_hasSession_returnsFalse_afterKill, getLiveTimeoutMs());
+    registerTmuxTest("test_hasSession_returnsFalse_forNonexistentSession", assert_hasSession_returnsFalse_forNonexistentSession, getLiveTimeoutMs());
+    registerTmuxTest("test_hasSession_returnsTrue_forExistingSession", assert_hasSession_returnsTrue_forExistingSession, getLiveTimeoutMs());
+    registerTmuxTest("test_listPanes_newSession_hasOnePane", assert_listPanes_newSession_hasOnePane, getLiveTimeoutMs());
+    registerTmuxTest("test_listPanes_afterNewPane_hasTwoPanes", assert_listPanes_afterNewPane_hasTwoPanes, getLiveTimeoutMs());
     // weak test (2): only checks the result type; passes when capture fails and returns ""
-    test("test_listPanes_afterKillPane_hasOnePane", assert_listPanes_afterKillPane_hasOnePane, getLiveTimeoutMs());
+    registerTmuxTest("test_listPanes_afterKillPane_hasOnePane", assert_listPanes_afterKillPane_hasOnePane, getLiveTimeoutMs());
 }
 
 // === Added for Python parity: no Python twin ===
 
 function registerParityTests(): void {
     installTestHooks();
-    test("parity_run_passes_runtime_process_env_changes_to_the_child", assert_parity_run_passes_runtime_process_env_changes_to_the_child);
-    test("parity_run_text_mode_turns_crlf_and_lone_cr_into_lf", assert_parity_run_text_mode_turns_crlf_and_lone_cr_into_lf);
-    test("parity_run_text_mode_throws_UnicodeDecodeError_on_invalid_utf8", assert_parity_run_text_mode_throws_UnicodeDecodeError_on_invalid_utf8);
-    test("parity_run_text_mode_keeps_a_leading_BOM", assert_parity_run_text_mode_keeps_a_leading_BOM);
-    test("parity_run_binary_mode_returns_bytes_and_devnull_returns_null", assert_parity_run_binary_mode_returns_bytes_and_devnull_returns_null);
-    test("parity_run_throws_ValueError_embedded_null_byte_when_argv_has_a_NUL", assert_parity_run_throws_ValueError_embedded_null_byte_when_argv_has_a_NUL);
-    test("parity_ValueError_from_a_NUL_in_argv_propagates_through_the_OSError_only_catches", assert_parity_ValueError_from_a_NUL_in_argv_propagates_through_the_OSError_only_catches);
-    test("parity_missing_binary_is_FileNotFoundError", assert_parity_missing_binary_is_FileNotFoundError);
+    registerTmuxTest("parity_run_passes_runtime_process_env_changes_to_the_child", assert_parity_run_passes_runtime_process_env_changes_to_the_child);
+    registerTmuxTest("parity_run_text_mode_turns_crlf_and_lone_cr_into_lf", assert_parity_run_text_mode_turns_crlf_and_lone_cr_into_lf);
+    registerTmuxTest("parity_run_text_mode_throws_UnicodeDecodeError_on_invalid_utf8", assert_parity_run_text_mode_throws_UnicodeDecodeError_on_invalid_utf8);
+    registerTmuxTest("parity_run_text_mode_keeps_a_leading_BOM", assert_parity_run_text_mode_keeps_a_leading_BOM);
+    registerTmuxTest("parity_run_binary_mode_returns_bytes_and_devnull_returns_null", assert_parity_run_binary_mode_returns_bytes_and_devnull_returns_null);
+    registerTmuxTest("parity_run_throws_ValueError_embedded_null_byte_when_argv_has_a_NUL", assert_parity_run_throws_ValueError_embedded_null_byte_when_argv_has_a_NUL);
+    registerTmuxTest("parity_ValueError_from_a_NUL_in_argv_propagates_through_the_OSError_only_catches", assert_parity_ValueError_from_a_NUL_in_argv_propagates_through_the_OSError_only_catches);
+    registerTmuxTest("parity_missing_binary_is_FileNotFoundError", assert_parity_missing_binary_is_FileNotFoundError);
 }
 
 describe("live", registerLiveTests);

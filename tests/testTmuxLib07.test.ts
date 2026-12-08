@@ -1,7 +1,7 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
 import { tmux_lib_internal, type RunResult } from "../tmuxLibInternal.ts";
-import { wrapFakeRun, setStubRun, test } from "./testTmuxLibHelpersA.ts";
+import { wrapFakeRun, setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function assert_tmux_splitWindow_invokes_tmux_split_window_with_dash_h_for_horizontal(): void {
@@ -103,19 +103,19 @@ function assert_tmux_splitWorkerPane_logs_caller_attributed_stderr_on_failure():
 
 function registerSplitWindowTests(): void {
     installTestHooks();
-    test("test_tmux_splitWindow_invokes_tmux_split_window_with_dash_h_for_horizontal", assert_tmux_splitWindow_invokes_tmux_split_window_with_dash_h_for_horizontal);
-    test("test_tmux_splitWindow_invokes_tmux_split_window_with_dash_v_for_vertical", assert_tmux_splitWindow_invokes_tmux_split_window_with_dash_v_for_vertical);
-    test("test_tmux_splitWindow_returns_zero_on_success", assert_tmux_splitWindow_returns_zero_on_success);
-    test("test_tmux_splitWindow_returns_nonzero_and_logs_caller_when_split_fails", assert_tmux_splitWindow_returns_nonzero_and_logs_caller_when_split_fails);
-    test("test_tmux_splitWindow_raises_ValueError_for_invalid_direction", assert_tmux_splitWindow_raises_ValueError_for_invalid_direction);
+    registerTmuxTest("test_tmux_splitWindow_invokes_tmux_split_window_with_dash_h_for_horizontal", assert_tmux_splitWindow_invokes_tmux_split_window_with_dash_h_for_horizontal);
+    registerTmuxTest("test_tmux_splitWindow_invokes_tmux_split_window_with_dash_v_for_vertical", assert_tmux_splitWindow_invokes_tmux_split_window_with_dash_v_for_vertical);
+    registerTmuxTest("test_tmux_splitWindow_returns_zero_on_success", assert_tmux_splitWindow_returns_zero_on_success);
+    registerTmuxTest("test_tmux_splitWindow_returns_nonzero_and_logs_caller_when_split_fails", assert_tmux_splitWindow_returns_nonzero_and_logs_caller_when_split_fails);
+    registerTmuxTest("test_tmux_splitWindow_raises_ValueError_for_invalid_direction", assert_tmux_splitWindow_raises_ValueError_for_invalid_direction);
 }
 
 function registerSplitWorkerPaneTests(): void {
     installTestHooks();
-    test("test_tmux_splitWorkerPane_returns_pane_id_on_success", assert_tmux_splitWorkerPane_returns_pane_id_on_success);
-    test("test_tmux_splitWorkerPane_returns_None_when_tmux_fails", assert_tmux_splitWorkerPane_returns_None_when_tmux_fails);
-    test("test_tmux_splitWorkerPane_returns_None_when_pane_id_blank", assert_tmux_splitWorkerPane_returns_None_when_pane_id_blank);
-    test("test_tmux_splitWorkerPane_logs_caller_attributed_stderr_on_failure", assert_tmux_splitWorkerPane_logs_caller_attributed_stderr_on_failure);
+    registerTmuxTest("test_tmux_splitWorkerPane_returns_pane_id_on_success", assert_tmux_splitWorkerPane_returns_pane_id_on_success);
+    registerTmuxTest("test_tmux_splitWorkerPane_returns_None_when_tmux_fails", assert_tmux_splitWorkerPane_returns_None_when_tmux_fails);
+    registerTmuxTest("test_tmux_splitWorkerPane_returns_None_when_pane_id_blank", assert_tmux_splitWorkerPane_returns_None_when_pane_id_blank);
+    registerTmuxTest("test_tmux_splitWorkerPane_logs_caller_attributed_stderr_on_failure", assert_tmux_splitWorkerPane_logs_caller_attributed_stderr_on_failure);
 }
 
 describe("tmux_splitWindow", registerSplitWindowTests);

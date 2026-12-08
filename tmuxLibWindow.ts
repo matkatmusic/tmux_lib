@@ -2,7 +2,7 @@ import { tmux_lib } from "./tmuxLib.ts";
 import { type RunResult } from "./tmuxLibInternal.ts";
 
 // Creates a tmux window <window_name> in <session_name>; extra args pass through after `-t <s> -n <w>`.
-function tmux_newWindow(session_name: string, window_name: string, ...extra_args: string[]): number {
+function tmux_createWindow(session_name: string, window_name: string, ...extra_args: string[]): number {
     const sessionId: string | undefined = tmux_lib.tmux_findSessionIdByName(session_name);
     // Missing session: "=name:" is an exact match, so tmux reports its own error.
     const target: string = sessionId === undefined ? `=${session_name}:` : `${sessionId}:`;
@@ -20,7 +20,7 @@ function tmux_newWindow(session_name: string, window_name: string, ...extra_args
 }
 
 // Kills the tmux window identified by `window_target` via `tmux kill-window -t <target>`.
-function tmux_killWindow(window_target: string): number {
+function tmux_closeWindow(window_target: string): number {
     const cmd: string[] = ["tmux", "kill-window", "-t", window_target];
     const result: RunResult = tmux_lib.run(cmd, { capture_output: true, text: true, check: false });
     if (result.returncode !== 0) {
@@ -65,23 +65,23 @@ function tmux_listWindows(session_name: string, ...extra_args: string[]): string
 }
 
 // Probes whether session has a window with EXACT given name; returns 0 if exists, 1 if not.
-function tmux_windowExists(session_name: string, window_name: string): number {
+function tmux_existsWindowNamed(session_name: string, window_name: string): number {
     const windows: string[] = tmux_lib.tmux_listWindows(session_name, "-F", "#{window_name}");
     return windows.includes(window_name) ? 0 : 1;
 }
 
 interface TmuxLibWindow {
-    tmux_newWindow: typeof tmux_newWindow;
-    tmux_killWindow: typeof tmux_killWindow;
+    tmux_newWindow: typeof tmux_createWindow;
+    tmux_killWindow: typeof tmux_closeWindow;
     tmux_listWindows: typeof tmux_listWindows;
-    tmux_windowExists: typeof tmux_windowExists;
+    tmux_windowExists: typeof tmux_existsWindowNamed;
 }
 
 export function getTmuxLibWindow(): TmuxLibWindow {
     return {
-        tmux_newWindow,
-        tmux_killWindow,
+        tmux_newWindow: tmux_createWindow,
+        tmux_killWindow: tmux_closeWindow,
         tmux_listWindows,
-        tmux_windowExists,
+        tmux_windowExists: tmux_existsWindowNamed,
     };
 }

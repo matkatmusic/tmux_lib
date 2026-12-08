@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { tmux_lib } from "./tmuxLib.ts";
 import type { RunResult } from "./tmuxLibInternal.ts";
 import { getTmuxLibWindow } from "./tmuxLibWindow.ts";
-import { getLiveTimeoutMs, executeRealTmux, generateUniqueSuffix, setStubRun, test as liveTest } from "./tests/testTmuxLibHelpersA.ts";
+import { getLiveTimeoutMs, executeRealTmux, generateUniqueSuffix, setStubRun, registerTmuxTest as liveTest } from "./tests/testTmuxLibHelpersA.ts";
 import { addTeardown, installTestHooks } from "./tests/testTmuxLibHelpersC.ts";
 
 function assert_tmux_killWindow_runs_kill_window_for_the_target(): void {
@@ -18,7 +18,7 @@ function assert_tmux_windowExists_matches_the_exact_window_name(): void {
     expect(tmux_lib.tmux_windowExists("s", "mai")).toBe(1);
 }
 
-function killRealSessionById(sessionId: string): void {
+function closeRealSessionById(sessionId: string): void {
     executeRealTmux("kill-session", "-t", sessionId);
 }
 
@@ -27,7 +27,7 @@ function assert_tmux_listWindows_lists_the_windows_of_a_session_whose_name_has_a
     const result: RunResult = executeRealTmux("new-session", "-d", "-P", "-F", "#{session_id}", "-s", dotName, "-n", "first");
     expect(result.returncode).toBe(0);
     const sessionId: string = result.stdout.trim();
-    addTeardown(killRealSessionById.bind(undefined, sessionId));
+    addTeardown(closeRealSessionById.bind(undefined, sessionId));
     const windows: string[] = tmux_lib.tmux_listWindows(dotName, "-F", "#{window_name}");
     expect(windows).toEqual(["first"]);
 }

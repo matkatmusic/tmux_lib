@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { test } from "./testTmuxLibHelpersA.ts";
+import { registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function getZero(): number {
@@ -36,7 +36,7 @@ function assert_newSessionOptionsWereSet(spies: ReturnType<typeof installEnsureS
 
 function assert_tmux_ensureSession_creates_session_when_absent(): void {
     const spies = installEnsureSessionSpies(getOne, getZero);
-    const rc: number = tmux_lib.tmux_ensureSession("sess", "win", "/tmp", "sleep 9999", "KA");
+    const rc: number = tmux_lib.tmux_createMissingSession("sess", "win", "/tmp", "sleep 9999", "KA");
     expect(rc).toBe(0);
     expect(spies.has_session.mock.calls).toEqual([["sess"]]);
     expect(spies.new_session.mock.calls).toEqual([["sess", "-n", "win", "-c", "/tmp", "sleep 9999"]]);
@@ -49,7 +49,7 @@ function assert_tmux_ensureSession_creates_session_when_absent(): void {
 
 function assert_tmux_ensureSession_creates_window_when_session_exists_but_window_absent(): void {
     const spies = installEnsureSessionSpies(getZero, getOne);
-    const rc: number = tmux_lib.tmux_ensureSession("sess", "win", "/work", "sleep 1", "KA2");
+    const rc: number = tmux_lib.tmux_createMissingSession("sess", "win", "/work", "sleep 1", "KA2");
     expect(rc).toBe(0);
     expect(spies.new_session).not.toHaveBeenCalled();
     expect(spies.set_option).not.toHaveBeenCalled();
@@ -60,7 +60,7 @@ function assert_tmux_ensureSession_creates_window_when_session_exists_but_window
 
 function assert_tmux_ensureSession_delegates_to_keepalive_pane_when_both_exist(): void {
     const spies = installEnsureSessionSpies(getZero, getZero);
-    const rc: number = tmux_lib.tmux_ensureSession("sess", "win", "/d", "sleep 2", "KA3");
+    const rc: number = tmux_lib.tmux_createMissingSession("sess", "win", "/d", "sleep 2", "KA3");
     expect(rc).toBe(0);
     expect(spies.new_session).not.toHaveBeenCalled();
     expect(spies.new_window).not.toHaveBeenCalled();
@@ -71,9 +71,9 @@ function assert_tmux_ensureSession_delegates_to_keepalive_pane_when_both_exist()
 
 function registerEnsureSessionTests(): void {
     installTestHooks();
-    test("test_tmux_ensureSession_creates_session_when_absent", assert_tmux_ensureSession_creates_session_when_absent);
-    test("test_tmux_ensureSession_creates_window_when_session_exists_but_window_absent", assert_tmux_ensureSession_creates_window_when_session_exists_but_window_absent);
-    test("test_tmux_ensureSession_delegates_to_keepalive_pane_when_both_exist", assert_tmux_ensureSession_delegates_to_keepalive_pane_when_both_exist);
+    registerTmuxTest("test_tmux_ensureSession_creates_session_when_absent", assert_tmux_ensureSession_creates_session_when_absent);
+    registerTmuxTest("test_tmux_ensureSession_creates_window_when_session_exists_but_window_absent", assert_tmux_ensureSession_creates_window_when_session_exists_but_window_absent);
+    registerTmuxTest("test_tmux_ensureSession_delegates_to_keepalive_pane_when_both_exist", assert_tmux_ensureSession_delegates_to_keepalive_pane_when_both_exist);
 }
 
 describe("tmux_ensureSession", registerEnsureSessionTests);

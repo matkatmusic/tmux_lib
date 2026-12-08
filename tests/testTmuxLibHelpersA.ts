@@ -7,8 +7,9 @@ export function isTmuxInstalled(): boolean {
     return Bun.which("tmux") !== null;
 }
 
-export function test(name: string, body: () => void | Promise<void>, timeoutMs?: number): void {
-    if (isTmuxInstalled()) {
+export function registerTmuxTest(name: string, body: () => void | Promise<void>, timeoutMs?: number): void {
+    const tmuxIsInstalled = isTmuxInstalled();
+    if (tmuxIsInstalled) {
         bunTest(name, body, timeoutMs);
     }
     else {

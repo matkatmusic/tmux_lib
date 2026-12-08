@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { setStubRun, test } from "./testTmuxLibHelpersA.ts";
+import { setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function getFortyTwo(): number {
@@ -86,19 +86,19 @@ function assert_tmux_selectPane_returns_nonzero_and_logs_caller_when_select_fail
 
 function registerSetOptionTests(): void {
     installTestHooks();
-    test("test_tmux_setOptionForTarget_passes_target_flag_then_target_then_name_then_value_to_tmux_setOption", assert_tmux_setOptionForTarget_passes_target_flag_then_target_then_name_then_value_to_tmux_setOption);
-    test("test_tmux_setOptionForTarget_returns_the_exit_code_from_tmux_setOption", assert_tmux_setOptionForTarget_returns_the_exit_code_from_tmux_setOption);
-    test("test_tmux_setOptionGlobally_passes_dash_g_flag_then_name_then_value_to_tmux_setOption", assert_tmux_setOptionGlobally_passes_dash_g_flag_then_name_then_value_to_tmux_setOption);
-    test("test_tmux_setOptionGlobally_returns_the_exit_code_from_tmux_setOption", assert_tmux_setOptionGlobally_returns_the_exit_code_from_tmux_setOption);
-    test("test_tmux_setOptionForWindow_passes_dash_w_then_dash_t_then_target_then_name_then_value_to_tmux_setOption", assert_tmux_setOptionForWindow_passes_dash_w_then_dash_t_then_target_then_name_then_value_to_tmux_setOption);
-    test("test_tmux_setOptionForWindow_returns_the_exit_code_from_tmux_setOption", assert_tmux_setOptionForWindow_returns_the_exit_code_from_tmux_setOption);
+    registerTmuxTest("test_tmux_setOptionForTarget_passes_target_flag_then_target_then_name_then_value_to_tmux_setOption", assert_tmux_setOptionForTarget_passes_target_flag_then_target_then_name_then_value_to_tmux_setOption);
+    registerTmuxTest("test_tmux_setOptionForTarget_returns_the_exit_code_from_tmux_setOption", assert_tmux_setOptionForTarget_returns_the_exit_code_from_tmux_setOption);
+    registerTmuxTest("test_tmux_setOptionGlobally_passes_dash_g_flag_then_name_then_value_to_tmux_setOption", assert_tmux_setOptionGlobally_passes_dash_g_flag_then_name_then_value_to_tmux_setOption);
+    registerTmuxTest("test_tmux_setOptionGlobally_returns_the_exit_code_from_tmux_setOption", assert_tmux_setOptionGlobally_returns_the_exit_code_from_tmux_setOption);
+    registerTmuxTest("test_tmux_setOptionForWindow_passes_dash_w_then_dash_t_then_target_then_name_then_value_to_tmux_setOption", assert_tmux_setOptionForWindow_passes_dash_w_then_dash_t_then_target_then_name_then_value_to_tmux_setOption);
+    registerTmuxTest("test_tmux_setOptionForWindow_returns_the_exit_code_from_tmux_setOption", assert_tmux_setOptionForWindow_returns_the_exit_code_from_tmux_setOption);
 }
 
 function registerSelectPaneTests(): void {
     installTestHooks();
-    test("test_tmux_selectPane_invokes_tmux_select_pane_with_dash_t_target", assert_tmux_selectPane_invokes_tmux_select_pane_with_dash_t_target);
-    test("test_tmux_selectPane_returns_zero_on_success", assert_tmux_selectPane_returns_zero_on_success);
-    test("test_tmux_selectPane_returns_nonzero_and_logs_caller_when_select_fails", assert_tmux_selectPane_returns_nonzero_and_logs_caller_when_select_fails);
+    registerTmuxTest("test_tmux_selectPane_invokes_tmux_select_pane_with_dash_t_target", assert_tmux_selectPane_invokes_tmux_select_pane_with_dash_t_target);
+    registerTmuxTest("test_tmux_selectPane_returns_zero_on_success", assert_tmux_selectPane_returns_zero_on_success);
+    registerTmuxTest("test_tmux_selectPane_returns_nonzero_and_logs_caller_when_select_fails", assert_tmux_selectPane_returns_nonzero_and_logs_caller_when_select_fails);
 }
 
 describe("tmux_setOption variants", registerSetOptionTests);

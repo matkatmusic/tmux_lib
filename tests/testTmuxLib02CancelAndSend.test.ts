@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { buildIter, test } from "./testTmuxLibHelpersA.ts";
+import { buildIter, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function waitWithoutSleeping(_s: number): void {}
@@ -100,11 +100,11 @@ function assert_tmux_cancelAndSend_omits_log_when_first_attempt_succeeds(): void
 
 function registerCancelAndSendTests(): void {
     installTestHooks();
-    test("test_tmux_cancelAndSend_stops_retrying_once_marker_seen", assert_tmux_cancelAndSend_stops_retrying_once_marker_seen);
-    test("test_tmux_cancelAndSend_caps_at_five_attempts_and_still_submits", assert_tmux_cancelAndSend_caps_at_five_attempts_and_still_submits);
-    test("test_tmux_cancelAndSend_returns_rc_from_final_send", assert_tmux_cancelAndSend_returns_rc_from_final_send);
-    test("test_tmux_cancelAndSend_logs_label_when_retry_needed", assert_tmux_cancelAndSend_logs_label_when_retry_needed);
-    test("test_tmux_cancelAndSend_omits_log_when_first_attempt_succeeds", assert_tmux_cancelAndSend_omits_log_when_first_attempt_succeeds);
+    registerTmuxTest("test_tmux_cancelAndSend_stops_retrying_once_marker_seen", assert_tmux_cancelAndSend_stops_retrying_once_marker_seen);
+    registerTmuxTest("test_tmux_cancelAndSend_caps_at_five_attempts_and_still_submits", assert_tmux_cancelAndSend_caps_at_five_attempts_and_still_submits);
+    registerTmuxTest("test_tmux_cancelAndSend_returns_rc_from_final_send", assert_tmux_cancelAndSend_returns_rc_from_final_send);
+    registerTmuxTest("test_tmux_cancelAndSend_logs_label_when_retry_needed", assert_tmux_cancelAndSend_logs_label_when_retry_needed);
+    registerTmuxTest("test_tmux_cancelAndSend_omits_log_when_first_attempt_succeeds", assert_tmux_cancelAndSend_omits_log_when_first_attempt_succeeds);
 }
 
 describe("tmux_cancelAndSend", registerCancelAndSendTests);

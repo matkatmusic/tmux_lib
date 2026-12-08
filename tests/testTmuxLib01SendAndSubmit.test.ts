@@ -1,6 +1,6 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { test } from "./testTmuxLibHelpersA.ts";
+import { registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function waitWithoutSleeping(_s: number): void {}
@@ -81,10 +81,10 @@ function assert_tmux_sendAndSubmit_returns_sendEnter_rc_when_only_sendEnter_fail
 
 function registerSendAndSubmitTests(): void {
     installTestHooks();
-    test("test_tmux_sendAndSubmit_calls_sendKeys_then_sendEnter_with_same_target", assert_tmux_sendAndSubmit_calls_sendKeys_then_sendEnter_with_same_target);
-    test("test_tmux_sendAndSubmit_returns_zero_when_both_sends_succeed", assert_tmux_sendAndSubmit_returns_zero_when_both_sends_succeed);
-    test("test_tmux_sendAndSubmit_short_circuits_when_sendKeys_fails", assert_tmux_sendAndSubmit_short_circuits_when_sendKeys_fails);
-    test("test_tmux_sendAndSubmit_returns_sendEnter_rc_when_only_sendEnter_fails", assert_tmux_sendAndSubmit_returns_sendEnter_rc_when_only_sendEnter_fails);
+    registerTmuxTest("test_tmux_sendAndSubmit_calls_sendKeys_then_sendEnter_with_same_target", assert_tmux_sendAndSubmit_calls_sendKeys_then_sendEnter_with_same_target);
+    registerTmuxTest("test_tmux_sendAndSubmit_returns_zero_when_both_sends_succeed", assert_tmux_sendAndSubmit_returns_zero_when_both_sends_succeed);
+    registerTmuxTest("test_tmux_sendAndSubmit_short_circuits_when_sendKeys_fails", assert_tmux_sendAndSubmit_short_circuits_when_sendKeys_fails);
+    registerTmuxTest("test_tmux_sendAndSubmit_returns_sendEnter_rc_when_only_sendEnter_fails", assert_tmux_sendAndSubmit_returns_sendEnter_rc_when_only_sendEnter_fails);
 }
 
 describe("tmux_sendAndSubmit", registerSendAndSubmitTests);

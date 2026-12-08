@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { tmux_lib } from "../tmuxLib.ts";
 import type { RunResult } from "../tmuxLibInternal.ts";
-import { wrapFakeRun, setStubRun, test } from "./testTmuxLibHelpersA.ts";
+import { wrapFakeRun, setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { addTeardown, getCaptureStreams, buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
-function test_tmux_killOtherPanes_kills_every_pane_but_the_target(): void {
+function assert_tmux_killOtherPanes_kills_every_pane_but_the_target(): void {
     const calls: string[][] = [];
     setStubRun(0, "", "", calls);
     expect(tmux_lib.tmux_killOtherPanes("%3")).toBe(0);
@@ -19,44 +19,44 @@ function execute_named_cleanup_caller(): number {
     return rc;
 }
 
-function test_tmux_killOtherPanes_logs_failure_with_caller_name(): void {
+function assert_tmux_killOtherPanes_logs_failure_with_caller_name(): void {
     setStubRun(1, "", "no pane");
     const streams: { out: () => string; err: () => string } = getCaptureStreams();
     expect(execute_named_cleanup_caller()).toBe(1);
     expect(streams.err()).toStartWith("[execute_named_cleanup_caller] command 'tmux kill-pane -a -t %3' failed: no pane");
 }
 
-function test_tmux_paneExists_is_true_when_tmux_finds_the_pane(): void {
+function assert_tmux_paneExists_is_true_when_tmux_finds_the_pane(): void {
     const calls: string[][] = [];
     setStubRun(0, "", "", calls);
     expect(tmux_lib.tmux_paneExists("%3")).toBe(true);
     expect(calls).toEqual([["tmux", "display-message", "-p", "-t", "%3", "#{pane_id}"]]);
 }
 
-function test_tmux_paneExists_is_false_when_the_pane_is_gone(): void {
+function assert_tmux_paneExists_is_false_when_the_pane_is_gone(): void {
     setStubRun(1);
     expect(tmux_lib.tmux_paneExists("%3")).toBe(false);
 }
 
-function test_tmux_newAttachedSession_runs_new_session_with_inherited_terminal(): void {
+function assert_tmux_newAttachedSession_runs_new_session_with_inherited_terminal(): void {
     const seen: Array<[string[], object]> = [];
     function appendRunCall(argv: string[], options: object): RunResult {
         seen.push([argv, options]);
         return { returncode: 0, stdout: "", stderr: "" };
     }
     spyOn(tmux_lib, "run").mockImplementation(wrapFakeRun(appendRunCall));
-    expect(tmux_lib.tmux_newAttachedSession("s1", "-x", "200", "-y", "60", "python3 t.py")).toBe(0);
+    expect(tmux_lib.tmux_createAttachedSession("s1", "-x", "200", "-y", "60", "python3 t.py")).toBe(0);
     expect(seen).toEqual([[["tmux", "new-session", "-s", "s1", "-x", "200", "-y", "60", "python3 t.py"], { check: false }]]);
 }
 
-function test_tmux_newAttachedSession_returns_failure_code_and_logs(): void {
+function assert_tmux_newAttachedSession_returns_failure_code_and_logs(): void {
     setStubRun(1);
     const streams: { out: () => string; err: () => string } = getCaptureStreams();
-    expect(tmux_lib.tmux_newAttachedSession("s1")).toBe(1);
+    expect(tmux_lib.tmux_createAttachedSession("s1")).toBe(1);
     expect(streams.err()).toContain("command 'tmux new-session -s s1' failed");
 }
 
-function test_tmux_capturePaneToFile_writes_the_pane_text_to_the_path(): void {
+function assert_tmux_capturePaneToFile_writes_the_pane_text_to_the_path(): void {
     const dir: string = mkdtempSync(join(tmpdir(), "capture-"));
     addTeardown(rmSync.bind(null, dir, { recursive: true }));
     const panes: string[] = [];
@@ -72,13 +72,13 @@ function test_tmux_capturePaneToFile_writes_the_pane_text_to_the_path(): void {
 
 function main(): void {
     installTestHooks();
-    test("test_tmux_killOtherPanes_kills_every_pane_but_the_target", test_tmux_killOtherPanes_kills_every_pane_but_the_target);
-    test("test_tmux_killOtherPanes_logs_failure_with_caller_name", test_tmux_killOtherPanes_logs_failure_with_caller_name);
-    test("test_tmux_paneExists_is_true_when_tmux_finds_the_pane", test_tmux_paneExists_is_true_when_tmux_finds_the_pane);
-    test("test_tmux_paneExists_is_false_when_the_pane_is_gone", test_tmux_paneExists_is_false_when_the_pane_is_gone);
-    test("test_tmux_newAttachedSession_runs_new_session_with_inherited_terminal", test_tmux_newAttachedSession_runs_new_session_with_inherited_terminal);
-    test("test_tmux_newAttachedSession_returns_failure_code_and_logs", test_tmux_newAttachedSession_returns_failure_code_and_logs);
-    test("test_tmux_capturePaneToFile_writes_the_pane_text_to_the_path", test_tmux_capturePaneToFile_writes_the_pane_text_to_the_path);
+    registerTmuxTest("test_tmux_killOtherPanes_kills_every_pane_but_the_target", assert_tmux_killOtherPanes_kills_every_pane_but_the_target);
+    registerTmuxTest("test_tmux_killOtherPanes_logs_failure_with_caller_name", assert_tmux_killOtherPanes_logs_failure_with_caller_name);
+    registerTmuxTest("test_tmux_paneExists_is_true_when_tmux_finds_the_pane", assert_tmux_paneExists_is_true_when_tmux_finds_the_pane);
+    registerTmuxTest("test_tmux_paneExists_is_false_when_the_pane_is_gone", assert_tmux_paneExists_is_false_when_the_pane_is_gone);
+    registerTmuxTest("test_tmux_newAttachedSession_runs_new_session_with_inherited_terminal", assert_tmux_newAttachedSession_runs_new_session_with_inherited_terminal);
+    registerTmuxTest("test_tmux_newAttachedSession_returns_failure_code_and_logs", assert_tmux_newAttachedSession_returns_failure_code_and_logs);
+    registerTmuxTest("test_tmux_capturePaneToFile_writes_the_pane_text_to_the_path", assert_tmux_capturePaneToFile_writes_the_pane_text_to_the_path);
 }
 
 if (import.meta.main) {

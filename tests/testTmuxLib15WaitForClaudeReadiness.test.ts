@@ -1,11 +1,11 @@
 import { describe, expect, spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { buildIter, test } from "./testTmuxLibHelpersA.ts";
+import { buildIter, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { collectSentKeys, getTrustYesScreen, getCaptureStreams, buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 function waitWithoutSleeping(_s: number): void {}
 
-function stubCapturePaneWithScreen(screen: string): void {
+function setCapturePaneStubWithScreen(screen: string): void {
     function getScreen(_p: string, _l?: number): string {
         return screen;
     }
@@ -34,7 +34,7 @@ function assert_tmux_waitForClaudeReadiness_throws_on_login_screens(): void {
     collectSentKeys();
     spyOn(tmux_lib, "sleep").mockImplementation(buildPyLambda(1, 1, waitWithoutSleeping));
     for (const screen of ["Please run /login", "Select login method:"]) {
-        stubCapturePaneWithScreen(screen);
+        setCapturePaneStubWithScreen(screen);
         expect(executeWaitForClaudeReadinessOnPaneThree).toThrow(/signed out.*%3/);
     }
 }
@@ -56,9 +56,9 @@ function assert_tmux_waitForClaudeReadiness_uses_given_poll_count_interval_and_d
 
 function registerWaitForClaudeReadinessTests(): void {
     installTestHooks();
-    test("test_tmux_waitForClaudeReadiness_answers_dialog_instead_of_treating_glyph_as_ready", assert_tmux_waitForClaudeReadiness_answers_dialog_instead_of_treating_glyph_as_ready);
-    test("test_tmux_waitForClaudeReadiness_throws_on_login_screens", assert_tmux_waitForClaudeReadiness_throws_on_login_screens);
-    test("test_tmux_waitForClaudeReadiness_uses_given_poll_count_interval_and_dialog_wait", assert_tmux_waitForClaudeReadiness_uses_given_poll_count_interval_and_dialog_wait);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_answers_dialog_instead_of_treating_glyph_as_ready", assert_tmux_waitForClaudeReadiness_answers_dialog_instead_of_treating_glyph_as_ready);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_throws_on_login_screens", assert_tmux_waitForClaudeReadiness_throws_on_login_screens);
+    registerTmuxTest("test_tmux_waitForClaudeReadiness_uses_given_poll_count_interval_and_dialog_wait", assert_tmux_waitForClaudeReadiness_uses_given_poll_count_interval_and_dialog_wait);
 }
 
 describe("tmux_waitForClaudeReadiness", registerWaitForClaudeReadinessTests);

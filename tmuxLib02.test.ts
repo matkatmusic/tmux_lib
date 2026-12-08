@@ -1,7 +1,7 @@
 import { expect } from "bun:test";
 import { tmux_lib } from "./tmuxLib.ts";
 import { tmux_lib_internal, type RunResult } from "./tmuxLibInternal.ts";
-import { test } from "./tests/testTmuxLibHelpersA.ts";
+import { registerTmuxTest } from "./tests/testTmuxLibHelpersA.ts";
 import { installTestHooks } from "./tests/testTmuxLibHelpersC.ts";
 
 type CalledProcessErrorInstance = InstanceType<typeof tmux_lib_internal.CalledProcessError>;
@@ -86,9 +86,9 @@ function assert_run_with_check_true_returns_the_result_on_zero_exit(): void {
 
 function main(): void {
     installTestHooks();
-    test("decodeText_builds_Python_UnicodeDecodeError_messages", assert_decodeText_builds_Python_UnicodeDecodeError_messages);
-    test("run_with_check_true_throws_CalledProcessError_on_nonzero_exit", assert_run_with_check_true_throws_CalledProcessError_on_nonzero_exit);
-    test("run_with_check_true_returns_the_result_on_zero_exit", assert_run_with_check_true_returns_the_result_on_zero_exit);
+    registerTmuxTest("decodeText_builds_Python_UnicodeDecodeError_messages", assert_decodeText_builds_Python_UnicodeDecodeError_messages);
+    registerTmuxTest("run_with_check_true_throws_CalledProcessError_on_nonzero_exit", assert_run_with_check_true_throws_CalledProcessError_on_nonzero_exit);
+    registerTmuxTest("run_with_check_true_returns_the_result_on_zero_exit", assert_run_with_check_true_returns_the_result_on_zero_exit);
 }
 
 if (import.meta.main) {

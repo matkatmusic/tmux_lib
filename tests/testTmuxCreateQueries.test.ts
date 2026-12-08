@@ -1,6 +1,6 @@
 import { expect } from "bun:test";
 import { existsTmuxSession, existsTmuxWindow, getTmuxOption, matchTmuxPaneTitle, stopTmuxSession } from "./testTmuxCreateQueries.ts";
-import { generateUniqueSuffix, test } from "./testTmuxLibHelpersA.ts";
+import { generateUniqueSuffix, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 
 function assert_queries_report_a_miss_for_a_missing_session(): void {
     const name: string = `tmux-create-queries-missing-${generateUniqueSuffix()}`;
@@ -11,4 +11,4 @@ function assert_queries_report_a_miss_for_a_missing_session(): void {
     expect(getTmuxOption(name, "status")).toBe("");
 }
 
-test("queries_report_a_miss_for_a_missing_session", assert_queries_report_a_miss_for_a_missing_session);
+registerTmuxTest("queries_report_a_miss_for_a_missing_session", assert_queries_report_a_miss_for_a_missing_session);

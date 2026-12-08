@@ -1,7 +1,7 @@
 import { expect } from "bun:test";
 import { tmux_lib } from "./tmuxLib.ts";
 import { tmux_lib_internal } from "./tmuxLibInternal.ts";
-import { setStubRun, test } from "./tests/testTmuxLibHelpersA.ts";
+import { setStubRun, registerTmuxTest } from "./tests/testTmuxLibHelpersA.ts";
 import { getCaptureStreams, installTestHooks } from "./tests/testTmuxLibHelpersC.ts";
 
 function buildLimitMessage(count: number): string {
@@ -73,12 +73,12 @@ function assert_requireVersion_does_not_read_an_unassigned_Python_digit(): void 
 
 function main(): void {
     installTestHooks();
-    test("callerName_names_an_outside_function_that_ends_with_return_of_a_tmux_call", assert_callerName_names_an_outside_function_that_ends_with_return_of_a_tmux_call);
-    test("callerName_reports_lambda_for_a_nameless_function", assert_callerName_reports_lambda_for_a_nameless_function);
-    test("callerName_reports___init___for_a_call_from_a_class_constructor", assert_callerName_reports___init___for_a_call_from_a_class_constructor);
-    test("pyInt_and_requireVersion_throw_Python_ValueError_over_4300_digits", assert_pyInt_and_requireVersion_throw_Python_ValueError_over_4300_digits);
-    test("pyRepr_escapes_a_character_Bun_assigns_but_Python_does_not", assert_pyRepr_escapes_a_character_Bun_assigns_but_Python_does_not);
-    test("requireVersion_does_not_read_an_unassigned_Python_digit", assert_requireVersion_does_not_read_an_unassigned_Python_digit);
+    registerTmuxTest("callerName_names_an_outside_function_that_ends_with_return_of_a_tmux_call", assert_callerName_names_an_outside_function_that_ends_with_return_of_a_tmux_call);
+    registerTmuxTest("callerName_reports_lambda_for_a_nameless_function", assert_callerName_reports_lambda_for_a_nameless_function);
+    registerTmuxTest("callerName_reports___init___for_a_call_from_a_class_constructor", assert_callerName_reports___init___for_a_call_from_a_class_constructor);
+    registerTmuxTest("pyInt_and_requireVersion_throw_Python_ValueError_over_4300_digits", assert_pyInt_and_requireVersion_throw_Python_ValueError_over_4300_digits);
+    registerTmuxTest("pyRepr_escapes_a_character_Bun_assigns_but_Python_does_not", assert_pyRepr_escapes_a_character_Bun_assigns_but_Python_does_not);
+    registerTmuxTest("requireVersion_does_not_read_an_unassigned_Python_digit", assert_requireVersion_does_not_read_an_unassigned_Python_digit);
 }
 
 if (import.meta.main) {
