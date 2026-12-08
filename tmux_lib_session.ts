@@ -26,7 +26,6 @@ export const tmux_lib_session = {
     if (sessionId === undefined) {
       return 1;
     }
-    // const cmd: string[] = ["tmux", "has-session", "-t", session_name];
     const cmd: string[] = ["tmux", "has-session", "-t", sessionId];
     const result: RunResult = tmux_lib.run(cmd, { capture_output: true, text: true, check: false });
     const notZero: boolean = result.returncode !== 0;
@@ -57,7 +56,6 @@ export const tmux_lib_session = {
     const sessionId: string | undefined = tmux_lib.tmux_findSessionIdByName(session_name);
     // Missing session: "=name" is an exact match, so tmux reports its own error and never kills a longer-named session.
     const target: string = sessionId === undefined ? `=${session_name}` : sessionId;
-    // const cmd: string[] = ["tmux", "kill-session", "-t", session_name];
     const cmd: string[] = ["tmux", "kill-session", "-t", target];
     const result: RunResult = tmux_lib.run(cmd, { capture_output: true, text: true, check: false });
     if (result.returncode !== 0) {
@@ -72,7 +70,6 @@ export const tmux_lib_session = {
   tmux_listClients(session_name: string): string[] {
     const sessionId: string | undefined = tmux_lib.tmux_findSessionIdByName(session_name);
     const target: string = sessionId === undefined ? `=${session_name}` : sessionId;
-    // const cmd: string[] = ["tmux", "list-clients", "-t", session_name];
     const cmd: string[] = ["tmux", "list-clients", "-t", target];
     const result: RunResult = tmux_lib.run(cmd, { capture_output: true, text: true, check: false });
     if (result.returncode !== 0) {

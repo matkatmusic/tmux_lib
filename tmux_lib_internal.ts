@@ -67,8 +67,6 @@ export const tmux_lib_internal = {
 
   _tmux_session_exists(session: string): boolean {
     try {
-      // const result: BytesRunResult = tmux_lib_internal.run(["tmux", "has-session", "-t", session], { capture_output: true });
-      // return result.returncode === 0;
       const result: RunResult = tmux_lib_internal.run(["tmux", "list-sessions", "-F", "#{session_name}"], { capture_output: true, text: true, check: false });
       if (result.returncode !== 0) {
         return false;

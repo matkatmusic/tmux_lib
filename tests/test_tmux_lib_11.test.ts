@@ -13,11 +13,6 @@ test("test_tmux_hasSession_returns_zero_when_session_exists", (): void => {
 });
 
 // weak test (4): same as "tmux_hasSession_returns_the_exit_code_without_logging_for_one" in tests/external/tmux_lib/tmux_lib_session.test.ts
-// test("test_tmux_hasSession_returns_one_when_session_does_not_exist", (): void => {
-//   setStubRun(1);
-//   const rc: number = tmux_lib.tmux_hasSession("ghost");
-//   expect(rc).toBe(1);
-// });
 
 test("test_tmux_hasSession_invokes_tmux_has_session_with_dash_t_target", (): void => {
   const calls: string[][] = [];

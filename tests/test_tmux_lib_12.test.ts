@@ -111,17 +111,6 @@ test("test_tmux_windowExists_uses_exact_match_not_substring", (): void => {
 });
 
 // weak test (3): checks only the arguments a mocked internal helper receives
-// test("test_tmux_windowExists_invokes_tmux_listWindows_with_F_window_name_format", (): void => {
-//   const captured: { session: string | undefined; args: string[] | undefined } = { session: undefined, args: undefined };
-//   spyOn(tmux_lib, "tmux_listWindows").mockImplementation(buildPyLambda(1, Infinity, (session: string, ...args: string[]): string[] => {
-//     captured.session = session;
-//     captured.args = args;
-//     return [];
-//   }));
-//   tmux_lib.tmux_windowExists("my-session", "anything");
-//   expect(captured.session).toBe("my-session");
-//   expect(captured.args).toEqual(["-F", "#{window_name}"]);
-// });
 
 test("test_tmux_paneHasTitle_returns_zero_when_title_appears_in_listed_panes", (): void => {
   spyOn(tmux_lib, "tmux_listPanes").mockImplementation((): string[] => ["editor", "shell", "logs"]);
@@ -139,13 +128,3 @@ test("test_tmux_paneHasTitle_uses_exact_match_not_substring", (): void => {
 });
 
 // weak test (3): checks only the arguments and argument count a mocked internal helper receives
-// test("test_tmux_paneHasTitle_invokes_tmux_listPanes_with_F_pane_title_format", (): void => {
-//   const captured: { args: string[] | undefined } = { args: undefined };
-//   const spy = spyOn(tmux_lib, "tmux_listPanes").mockImplementation((...args: string[]): string[] => {
-//     captured.args = args;
-//     return [];
-//   });
-//   tmux_lib.tmux_paneHasTitle("my-target", "anything");
-//   expect(captured.args).toEqual(["my-target", "-F", "#{pane_title}"]);
-//   expect(spy.mock.calls[0]!.length).toBe(3);
-// });

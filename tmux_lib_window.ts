@@ -7,7 +7,6 @@ export const tmux_lib_window = {
     const sessionId: string | undefined = tmux_lib.tmux_findSessionIdByName(session_name);
     // Missing session: "=name:" is an exact match, so tmux reports its own error.
     const target: string = sessionId === undefined ? `=${session_name}:` : `${sessionId}:`;
-    // const cmd: string[] = ["tmux", "new-window", "-t", session_name, "-n", window_name, ...extra_args];
     const cmd: string[] = ["tmux", "new-window", "-t", target, "-n", window_name, ...extra_args];
     const result: RunResult = tmux_lib.run(cmd, { capture_output: true, text: true, check: false });
     if (result.returncode !== 0) {
@@ -39,11 +38,9 @@ export const tmux_lib_window = {
     const target: string = sessionId === undefined ? `=${session_name}` : sessionId;
     let cmd: string[];
     if (extra_args.length === 0) {
-      // cmd = ["tmux", "list-windows", "-t", session_name, "-F", "#{window_index} #{window_name}"];
       cmd = ["tmux", "list-windows", "-t", target, "-F", "#{window_index} #{window_name}"];
     }
     else {
-      // cmd = ["tmux", "list-windows", "-t", session_name, ...extra_args];
       cmd = ["tmux", "list-windows", "-t", target, ...extra_args];
     }
     const result: RunResult = tmux_lib.run(cmd, { capture_output: true, text: true, check: false });
