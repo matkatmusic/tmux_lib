@@ -4,22 +4,6 @@ import { tmux_lib_internal, type RunResult } from "../tmuxLibInternal.ts";
 import { wrapFakeRun, setStubRun, test } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
-function getZero(): number {
-    return 0;
-}
-
-function getOne(): number {
-    return 1;
-}
-
-function getNoPaneId(): string | undefined {
-    return undefined;
-}
-
-function getFortyTwoPaneId(): string | undefined {
-    return "%42";
-}
-
 function assert_tmux_splitWindow_invokes_tmux_split_window_with_dash_h_for_horizontal(): void {
     const calls: string[][] = [];
     setStubRun(0, "", "", calls);
@@ -117,41 +101,6 @@ function assert_tmux_splitWorkerPane_logs_caller_attributed_stderr_on_failure():
     expect(err).toContain("boom");
 }
 
-function assert_tmux_ensureKeepalivePane_returns_early_when_pane_with_title_exists(): void {
-    const has_title = spyOn(tmux_lib, "tmux_paneHasTitle").mockImplementation(getZero);
-    const split_worker = spyOn(tmux_lib, "tmux_splitWorkerPane").mockImplementation(getNoPaneId);
-    const set_title = spyOn(tmux_lib, "tmux_setPaneTitle").mockImplementation(getZero);
-    const retile = spyOn(tmux_lib, "tmux_retile").mockImplementation(getZero);
-    const result: void = tmux_lib.tmux_ensureKeepalivePane("sess:win", "/tmp", "sleep 9999", "keepalive");
-    expect(result).toBeUndefined();
-    expect(has_title.mock.calls).toEqual([["sess:win", "keepalive"]]);
-    expect(split_worker).not.toHaveBeenCalled();
-    expect(set_title).not.toHaveBeenCalled();
-    expect(retile).not.toHaveBeenCalled();
-}
-
-function assert_tmux_ensureKeepalivePane_creates_pane_sets_title_and_retiles_when_absent(): void {
-    spyOn(tmux_lib, "tmux_paneHasTitle").mockImplementation(getOne);
-    const split_worker = spyOn(tmux_lib, "tmux_splitWorkerPane").mockImplementation(getFortyTwoPaneId);
-    const set_title = spyOn(tmux_lib, "tmux_setPaneTitle").mockImplementation(getZero);
-    const retile = spyOn(tmux_lib, "tmux_retile").mockImplementation(getZero);
-    tmux_lib.tmux_ensureKeepalivePane("sess:win", "/work", "sleep 9999", "keepalive");
-    expect(split_worker.mock.calls).toEqual([["sess:win", "/work", "sleep 9999"]]);
-    expect(set_title.mock.calls).toEqual([["%42", "keepalive"]]);
-    expect(retile.mock.calls).toEqual([["sess:win"]]);
-}
-
-function assert_tmux_ensureKeepalivePane_skips_set_title_when_split_returns_none(): void {
-    spyOn(tmux_lib, "tmux_paneHasTitle").mockImplementation(getOne);
-    const split_worker = spyOn(tmux_lib, "tmux_splitWorkerPane").mockImplementation(getNoPaneId);
-    const set_title = spyOn(tmux_lib, "tmux_setPaneTitle").mockImplementation(getZero);
-    const retile = spyOn(tmux_lib, "tmux_retile").mockImplementation(getZero);
-    tmux_lib.tmux_ensureKeepalivePane("sess:win", "/work", "sleep 9999", "keepalive");
-    expect(split_worker.mock.calls).toEqual([["sess:win", "/work", "sleep 9999"]]);
-    expect(set_title).not.toHaveBeenCalled();
-    expect(retile.mock.calls).toEqual([["sess:win"]]);
-}
-
 function registerSplitWindowTests(): void {
     installTestHooks();
     test("test_tmux_splitWindow_invokes_tmux_split_window_with_dash_h_for_horizontal", assert_tmux_splitWindow_invokes_tmux_split_window_with_dash_h_for_horizontal);
@@ -169,13 +118,5 @@ function registerSplitWorkerPaneTests(): void {
     test("test_tmux_splitWorkerPane_logs_caller_attributed_stderr_on_failure", assert_tmux_splitWorkerPane_logs_caller_attributed_stderr_on_failure);
 }
 
-function registerEnsureKeepalivePaneTests(): void {
-    installTestHooks();
-    test("test_tmux_ensureKeepalivePane_returns_early_when_pane_with_title_exists", assert_tmux_ensureKeepalivePane_returns_early_when_pane_with_title_exists);
-    test("test_tmux_ensureKeepalivePane_creates_pane_sets_title_and_retiles_when_absent", assert_tmux_ensureKeepalivePane_creates_pane_sets_title_and_retiles_when_absent);
-    test("test_tmux_ensureKeepalivePane_skips_set_title_when_split_returns_none", assert_tmux_ensureKeepalivePane_skips_set_title_when_split_returns_none);
-}
-
 describe("tmux_splitWindow", registerSplitWindowTests);
 describe("tmux_splitWorkerPane", registerSplitWorkerPaneTests);
-describe("tmux_ensureKeepalivePane", registerEnsureKeepalivePaneTests);

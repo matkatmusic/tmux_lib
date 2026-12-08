@@ -2,8 +2,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { spyOn } from "bun:test";
 import { tmux_lib } from "../tmuxLib.ts";
-import { tmux_lib_internal, type RunResult } from "../tmuxLibInternal.ts";
-import { executeRealTmux } from "./testTmuxLibHelpersA.ts";
+import type { RunResult } from "../tmuxLibInternal.ts";
+import { existsTmuxSession, existsTmuxWindow, getTmuxOption, matchTmuxPaneTitle, stopTmuxSession } from "./testTmuxCreateQueries.ts";
 import { addTeardown, buildPyLambda } from "./testTmuxLibHelpersC.ts";
 
 // === Bucket: Create ===
@@ -63,37 +63,6 @@ function openPanesSession(): string {
     return name;
 }
 
-
-// Setup helper: shell out to real tmux to check session existence.
-function existsTmuxSession(name: string): boolean {
-    return executeRealTmux("has-session", "-t", name).returncode === 0;
-}
-
-// Setup helper: list windows and look for an exact name match.
-function existsTmuxWindow(session: string, window: string): boolean {
-    const r: RunResult = executeRealTmux("list-windows", "-t", session, "-F", "#{window_name}");
-    if (r.returncode !== 0) {
-        return false;
-    }
-    return tmux_lib_internal.splitlines(r.stdout).includes(window);
-}
-
-// Setup helper: query pane_title via display-message.
-function matchTmuxPaneTitle(target: string, title: string): boolean {
-    const r: RunResult = executeRealTmux("display-message", "-p", "-t", target, "#{pane_title}");
-    return r.returncode === 0 && tmux_lib_internal.strip(r.stdout) === title;
-}
-
-// Setup helper: read tmux option value, empty string on miss.
-function getTmuxOption(target: string, opt: string): string {
-    const r: RunResult = executeRealTmux("show-options", "-t", target, "-v", opt);
-    return r.returncode === 0 ? tmux_lib_internal.strip(r.stdout) : "";
-}
-
-// Teardown helper: best-effort session kill.
-function stopTmuxSession(name: string): void {
-    executeRealTmux("kill-session", "-t", name);
-}
 
 // Fixture tmux_session_clean: unique session name, killed before and after the test.
 function getCleanSessionName(): string {

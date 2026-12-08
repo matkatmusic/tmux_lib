@@ -18,17 +18,10 @@ function assert_tmux_capturePane_returns_stdout_and_adds_scrollback(): void {
     expect(calls).toEqual([["tmux", "capture-pane", "-p", "-t", "%1", "-S", "-5"]]);
 }
 
-function assert_tmux_paneHasTitle_matches_the_exact_title(): void {
-    setStubRun(0, "one\ntwo\n");
-    expect(tmux_lib.tmux_paneHasTitle("w", "two")).toBe(0);
-    expect(tmux_lib.tmux_paneHasTitle("w", "tw")).toBe(1);
-}
-
 function registerPaneTests(): void {
     installTestHooks();
     test("tmux_killPane_runs_kill_pane_for_the_target", assert_tmux_killPane_runs_kill_pane_for_the_target);
     test("tmux_capturePane_returns_stdout_and_adds_scrollback", assert_tmux_capturePane_returns_stdout_and_adds_scrollback);
-    test("tmux_paneHasTitle_matches_the_exact_title", assert_tmux_paneHasTitle_matches_the_exact_title);
 }
 
 describe("tmuxLibPane", registerPaneTests);

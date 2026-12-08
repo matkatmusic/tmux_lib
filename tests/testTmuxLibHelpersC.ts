@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, mock, spyOn } from "bun:test";
 import { format } from "node:util";
+import { tmux_lib } from "../tmuxLib.ts";
 import { tmux_lib_internal } from "../tmuxLibInternal.ts";
 
 class CaptureState {
@@ -99,4 +100,23 @@ export function buildPyLambda<F extends (...args: never[]) => unknown>(min: numb
         }
         return (fn as unknown as (...a: unknown[]) => unknown)(...args);
     }) as unknown as F;
+}
+
+export function getTrustYesScreen(): string {
+    return "Do you trust the files in this folder?\n❯ 1. Yes\n  2. No, exit";
+}
+
+export function collectSentKeys(): string[] {
+    const keys: string[] = [];
+    function collectSendKeys(pane: string, text: string): number {
+        keys.push(`${pane}:${text}`);
+        return 0;
+    }
+    function collectSendEnter(pane: string): number {
+        keys.push(`${pane}:Enter`);
+        return 0;
+    }
+    spyOn(tmux_lib, "tmux_sendKeys").mockImplementation(buildPyLambda(2, 2, collectSendKeys));
+    spyOn(tmux_lib, "tmux_sendEnter").mockImplementation(buildPyLambda(1, 1, collectSendEnter));
+    return keys;
 }
