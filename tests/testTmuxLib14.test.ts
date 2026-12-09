@@ -5,19 +5,6 @@ import { setStubRun, registerTmuxTest } from "./testTmuxLibHelpersA.ts";
 import { getCaptureStreams, buildPyLambda, installTestHooks } from "./testTmuxLibHelpersC.ts";
 
 // The top-level scenario that proved the "<module>" caller name is disabled: top-level code is not allowed in this file.
-// function assert_parity_caller_name_is_module_for_top_level_code(): void {
-//     expect(moduleLevelFailureLog).toStartWith("[<module>] command ");
-// }
-// const moduleLevelRun: typeof tmux_lib.run = tmux_lib.run;
-// const moduleLevelStderrWrite: typeof tmux_lib.stderrWrite = tmux_lib.stderrWrite;
-// let moduleLevelFailureLog: string = "";
-// tmux_lib.run = buildFakeRun(1, "", "boom");
-// tmux_lib.stderrWrite = (text: string): void => {
-//     moduleLevelFailureLog += text;
-// };
-// tmux_lib.tmux_sendKeys("x", "y");
-// tmux_lib.run = moduleLevelRun;
-// tmux_lib.stderrWrite = moduleLevelStderrWrite;
 
 function joinTwoStrings(p: string, t: string): string {
     return p + t;
