@@ -20,7 +20,7 @@
   {
     "name": "lib-empty-functions",
     "section": "Library port",
-    "step": "One haiku agent per Python library file creates tmux_lib.ts and tmux_lib_internal.ts with one empty function for each Python function, and writes a 'func, file' line for each into funcNames.txt.",
+    "step": "One haiku agent per Python library file creates tmuxLib.ts and tmuxLibInternal.ts with one empty function for each Python function, and writes a 'func, file' line for each into funcNames.txt.",
     "why": "Empty functions with the final names let one agent per function in 'lib-port-functions' fill in bodies without touching other functions.",
     "how": "Each .ts file exports one object; all functions of that file are members of it and call each other through it, so tests can spyOn any function. The object also has run (the process call) and sleep members that replace subprocess.run and time.sleep, so tests lose no faking power. Follow the user's pseudocode: createFile(funcNames.txt); per file, agent(model=haiku, effort=high) collects function names and arg lists, writes empty functions, appends 'func, file' lines.",
     "startDate": "",
@@ -46,7 +46,7 @@
   {
     "name": "lib-typecheck",
     "section": "Library port",
-    "step": "bunx tsc --noEmit reports no errors in tmux_lib.ts and tmux_lib_internal.ts.",
+    "step": "bunx tsc --noEmit reports no errors in tmuxLib.ts and tmuxLibInternal.ts.",
     "why": "bun test does not check types, so type errors from the per-function agents must be caught before the tests are ported.",
     "startDate": "",
     "completionDate": "",
